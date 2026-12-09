@@ -226,7 +226,7 @@ main{max-width:1240px;margin:0 auto;padding:clamp(24px,3.5vw,44px) clamp(14px,3v
 .en button[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff}
 input[type=text],input[type=number],input[type=date],select,textarea{width:100%;min-height:46px;padding:10px 14px;border-radius:14px;border:var(--glass);background:var(--soft);font-size:16px}
 textarea{min-height:90px;resize:vertical}
-.btn{min-height:46px;padding:10px 20px;border-radius:999px;border:0;background:var(--acc);color:#fff;font-weight:500;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn{text-decoration:none;min-height:46px;padding:10px 20px;border-radius:999px;border:0;background:var(--acc);color:#fff;font-weight:500;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn.ghost{background:var(--soft);color:var(--ink)}.btn.k{background:var(--dark);color:var(--dark-ink)}.btn.o{background:var(--org);color:#fff}
 .btn[disabled]{opacity:.45;cursor:default}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>input,.row>select{flex:1 1 140px}
@@ -267,6 +267,15 @@ textarea{min-height:90px;resize:vertical}
 .key{display:flex;gap:14px;font-size:13px;color:var(--mute);margin-bottom:6px}
 .key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .refl textarea{min-height:60px;margin-bottom:8px}
+.jbig{font-size:clamp(42px,7vw,58px);font-weight:500;letter-spacing:-.03em;line-height:1;margin:2px 0 6px}.jbig small{font-size:17px;color:var(--mute);font-weight:400;letter-spacing:0}
+.ms{display:grid;gap:12px}
+.msr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;border-radius:20px;background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.04));border:var(--glass)}
+.msr.hit{background:var(--g1)}.msr.hit .kpn{background:var(--grad);color:#fff;border-color:transparent}.msr.hit .kpn small{color:rgba(255,255,255,.85)}
+.msr.got{background:var(--g4)}.msr.got .kpn{background:var(--org)}
+.msf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.msf input{min-height:42px}
+.msa{display:flex;align-items:center;gap:4px}
+@media(max-width:700px){.msr{grid-template-columns:auto minmax(0,1fr)}.msf{grid-template-columns:minmax(0,1fr)}.msa{grid-column:1/-1;justify-content:space-between}}
+
 .kps{display:grid;gap:14px;position:relative;margin-top:6px}
 .kps::before{content:"";position:absolute;left:39px;top:36px;bottom:36px;width:2px;border-radius:2px;background:linear-gradient(var(--acc),light-dark(rgba(47,111,237,.08),rgba(91,141,239,.1)));opacity:.35}
 .kp{position:relative;border-radius:24px;background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.04));border:var(--glass);padding:14px 18px 14px 16px;transition:background .2s}
@@ -485,6 +494,27 @@ function weekSum(ws,cat){let m=0;for(let i=0;i<7;i++)m+=dayR(add(ws,i)).focus?.[
 const head=(h,sub,pic,chips='',key='x')=>{const own=PH.filter(p=>p.kind=='pic-'+key).pop();return `<section class="head"><svg class="hsp a" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#spark"/></svg><svg class="hsp b" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#spark"/></svg><div class="hl"><div class="pic">${own?`<img class="pimg" src="${own.url}" alt="">`:`<svg><use href="#${pic}"/></svg>`}<label class="pe" title="Поставить свою картинку" aria-label="Поставить свою картинку"><svg><use href="#ic-photo"/></svg><input type="file" accept="image/*" data-up="pic-${key}"></label></div><div><h1>${h}</h1>${sub?`<p class="sub">${sub}</p>`:''}</div></div><div class="hr">${chips}</div></section>`};
 const stats=a=>`<div class="stats">${a.map(([lab,b,foot,ic],i)=>`<div class="st${i==0?' hot':''}"><div class="lab">${lab}</div><span class="ic"><svg><use href="#${ic}"/></svg></span><b>${b}</b><div class="foot">${foot}</div></div>`).join('')}</div>`;
 const backupNote=()=>{const n=Object.keys(S.days).length;if(n<3)return'';const last=S.lastBackup;if(last&&dd(last,today())<7)return'';return `<div class="note" style="margin:-8px 0 24px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>${last?'Последней копии уже '+dd(last,today())+' '+plural(dd(last,today()),'день','дня','дней')+'.':'Ты ещё ни разу не сохраняла копию.'} Сохрани, чтобы записи и фото не потерялись.</span><button class="btn" data-a="export">Сохранить копию</button></div>`};
+const J=()=>S.joint||(S.joint={name:'Наш челлендж',start:today(),best:0,resets:[],ms:[7,14,30,60,90,180].map(d=>({d,me:'',him:'',got:false}))});
+const jDays=()=>Math.max(0,dd(J().start,today()));
+const jGifts=m=>[m.me?'мне: '+esc(m.me):'',m.him?'ему: '+esc(m.him):''].filter(Boolean).join('; ')||'подарки ещё не придуманы';
+function jointHome(){const j=J(),n=jDays(),ms=j.ms.slice().sort((a,b)=>a.d-b.d),nx=ms.find(m=>m.d>n),due=ms.filter(m=>m.d<=n&&!m.got);
+ return `<section class="card jcard"><div class="ch"><h2>${esc(j.name)}</h2><span class="chip">вместе</span></div><p class="hint">Общая привычка на двоих, и награды тоже общие.</p>
+  <div class="jbig">${n}<small> ${plural(n,'день','дня','дней')}</small></div>
+  ${due.length?`<p class="note" style="background:var(--g4)">Пора дарить подарки за ${due.map(m=>m.d).join(', ')} ${plural(due[due.length-1].d,'день','дня','дней')}! ${jGifts(due[0])}</p>`:''}
+  ${nx?meter(`До награды на ${nx.d}-й день`,n,nx.d,`ещё ${nx.d-n} ${plural(nx.d-n,'день','дня','дней')}`)+`<p class="hint" style="margin:0">${jGifts(nx)}</p>`:'<p class="hint" style="margin:0">Все награды уже открыты. Можно добавить новую цель.</p>'}
+  <div class="row" style="margin-top:16px"><a class="btn ghost" href="#goals">Награды и настройки</a></div></section>`}
+function jointGoals(){const j=J(),n=jDays(),ms=j.ms.map((m,i)=>({...m,i})).sort((a,b)=>a.d-b.d);
+ return `<section class="card jcard" style="margin-bottom:24px"><div class="ch"><div><h2>${esc(j.name)}</h2><p class="hint">Общая привычка на двоих. За каждый рубеж вы дарите подарки себе и друг другу.</p></div><span class="chip">день ${n}</span></div>
+  <div class="mini m4" style="margin:0 0 18px"><div>Сейчас<b>${n} ${plural(n,'день','дня','дней')}</b></div><div>Лучшая серия<b>${Math.max(j.best||0,n)} ${plural(Math.max(j.best||0,n),'день','дня','дней')}</b></div><div>Начали<b>${fmtD(j.start)}</b></div><div>Перезапусков<b>${(j.resets||[]).length}</b></div></div>
+  <div class="ms">${ms.map(m=>{const hit=n>=m.d;return `<div class="msr${hit?' hit':''}${m.got?' got':''}"><span class="kpn"><b>${m.d}</b><small>${plural(m.d,'день','дня','дней')}</small></span>
+   <div class="msf"><input type="text" data-jm="${m.i}.me" value="${esc(m.me)}" placeholder="Подарок мне"><input type="text" data-jm="${m.i}.him" value="${esc(m.him)}" placeholder="Подарок ему"></div>
+   <div class="msa">${hit?`<button class="pill sm" data-a="jgot" data-v="${m.i}" aria-pressed="${!!m.got}">${m.got?'Подарили':'Подарить'}</button>`:`<span class="kpst">через ${m.d-n} ${plural(m.d-n,'день','дня','дней')}</span>`}<button class="x" data-a="jdel" data-v="${m.i}" aria-label="Убрать рубеж">×</button></div></div>`}).join('')}</div>
+  <form data-form="jadd" class="row" style="margin-top:14px"><input type="number" name="d" min="1" placeholder="Новый рубеж, дней" required style="max-width:220px"><button class="btn ghost">Добавить рубеж</button></form>
+  <details style="margin-top:12px"><summary>Название, дата старта и перезапуск</summary>
+   <div class="lbl">Название (видишь только ты)</div><input type="text" data-f="jname" value="${esc(j.name)}">
+   <div class="lbl">Дата старта</div><input type="date" data-f="jstart" value="${j.start}" style="max-width:220px">
+   <p class="hint" style="margin:18px 0 10px">Если случился срыв, это не провал, а данные. Счётчик начнётся заново, лучшая серия сохранится.</p>
+   <button class="btn ghost" data-a="jreset">Начать заново</button></details></section>`}
 const demoLine=()=>S.settings.demo?`<p class="demo">Сейчас тут примеры, чтобы было видно, как всё работает. Сотри их в настройках, когда начнёшь вести по-настоящему.</p>`:'';
 const meter=(name,val,max,txt,cls='')=>`<div class="meter"><div class="h">${name}<span>${txt}</span></div><div class="track"><i class="${cls}" style="width:${Math.min(100,max?val/max*100:0)}%"></i></div></div>`;
 const delta=(a,b,f)=>{const d=a-b;if(!b&&!a)return'';return `<span class="dl ${d>=0?'u':'d'}">${d>=0?'↑':'↓'} ${f(Math.abs(d))}</span>`};
@@ -509,6 +539,7 @@ function vHome(){const t=today(),D=day(t),st=S.settings,h=new Date().getHours(),
   <div class="pills">${S.habits.filter(x=>x.k=='grow').map(g=>`<button class="pill" data-a="hab" data-v="${g.id}" aria-pressed="${!!D.grow[g.id]}">${esc(g.t)}</button>`).join('')}</div>
   ${S.habits.some(x=>x.k=='care')?`<div class="lbl">Уход</div><div class="pills">${S.habits.filter(x=>x.k=='care').map(g=>`<button class="pill k" data-a="hab" data-v="${g.id}" aria-pressed="${!!D.grow[g.id]}">${esc(g.t)}</button>`).join('')}</div>`:''}
  </section>
+ ${jointHome()}
  <section class="card"><h2>Неделя</h2>
   ${meter(sm?'Учёба, подготовка к экзаменам':'Учёба',wst/60,st.studyGoal,`${hm(wst)} из ${st.studyGoal} ч`)}
   ${meter('Проект с Беллой',wbe/60,bg,`${hm(wbe)} из ${bg} ч`,'o')}
@@ -543,7 +574,7 @@ function vGoals(){const t=today(),open=S.tasks.filter(x=>!x.done).length,left=dd
  stats([['Главных направлений','3','учёба, проект, тело','ic-target'],['Разовых задач открыто',open,over?`просрочено: ${over}`:'без просрочек','ic-check'],['До финиша',`${left} ${plural(left,'день','дня','дней')}`,`из 180`,'ic-flag'],['Идей в «потом»',LATER.length+S.later.length,'ждут своего сезона','ic-cal']])+
  `<section class="card" style="margin-bottom:16px"><div class="ch"><div><h2>Вдохновение</h2><p class="hint">Фото и картинки, которые заряжают на этот сезон.</p></div>${upBtn('insp','Добавить','btn ghost')}</div>
   ${PH.some(p=>p.kind=='insp')?`<div class="insp">${PH.filter(p=>p.kind=='insp').map(p=>`<figure class="th2"><img src="${p.url}" data-full="${p.url}" alt=""><button class="x" data-a="delph" data-v="${p.id}" aria-label="Удалить">×</button></figure>`).join('')}</div>`:hog('Пока пусто. Добавь фото людей и вещей, которые тебя вдохновляют.')}</section>
- <div class="grid">${GOALS.filter(g=>g.main).map(card).join('')}</div><div class="grid" style="margin-top:16px">${GOALS.filter(g=>!g.main).map(card).join('')}</div>
+ ${jointGoals()}<div class="grid">${GOALS.filter(g=>g.main).map(card).join('')}</div><div class="grid" style="margin-top:16px">${GOALS.filter(g=>!g.main).map(card).join('')}</div>
  <div class="grid" style="margin-top:16px">
  <section class="card"><h2>Разовые задачи</h2><p class="hint">Записи к врачам, сессия, всё, что делается один раз.</p>
   <ul class="list">${S.tasks.slice().sort((a,b)=>(a.done-b.done)||((a.d||'9')>(b.d||'9')?1:-1)).map(x=>`<li class="${x.done?'done':''}"><button class="ck" data-a="task" data-v="${x.id}" aria-pressed="${x.done}" aria-label="Готово"></button><span class="grow">${esc(x.t)}<small>${DIRN[x.g]||''}${x.d?', до '+fmtD(x.d):''}${x.d&&!x.done&&x.d<t?', просрочено':''}</small></span><button class="x" data-a="deltask" data-v="${x.id}" aria-label="Удалить">×</button></li>`).join('')||'<li>Пока пусто</li>'}</ul>
@@ -758,6 +789,9 @@ const ACT={
  syncnow:()=>{pull().then(()=>say('Готово'));return 1},
  logout:()=>{sb.auth.signOut().then(()=>{CLOUD=false;USER=null;try{localStorage.removeItem(KEY);localStorage.removeItem('lockin-synced')}catch(e){}S=norm(fresh());PH=[];URLS={};showGate('login')});return 1},
  cloudon:()=>{try{localStorage.removeItem('lockin-cfg')}catch(e){}boot();return 1},
+ jgot:v=>{const m=J().ms[+v];if(m){m.got=!m.got;if(m.got){confetti();say('Ура! Награда получена')}}},
+ jdel:v=>{J().ms.splice(+v,1)},
+ jreset:(v,b)=>{if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Точно начать заново? Нажми ещё раз';return 1}const j=J();j.best=Math.max(j.best||0,jDays());(j.resets=j.resets||[]).push(today());j.start=today();j.ms.forEach(m=>m.got=false);say('Начинаем заново. Вы справитесь')},
  lbclose:()=>{lb.classList.remove('on');return 1},
  newcycle:()=>{S.cycle={n:S.cycle.n+1,start:today(),target:S.cycle.target,gift:''};say('Новый цикл начат')},
  export:()=>{(async()=>{say('Готовлю копию…');let ph=[];try{if(DB){const all=await tx('readonly',s=>s.getAll());ph=await Promise.all(all.map(r=>new Promise(res=>{const fr=new FileReader();fr.onload=()=>res({id:r.id,d:r.d,kind:r.kind,data:fr.result});fr.onerror=()=>res(null);fr.readAsDataURL(r.blob)})));ph=ph.filter(Boolean)}}catch(e){}
@@ -776,14 +810,15 @@ document.addEventListener('click',e=>{const im=e.target.closest('img[data-full]'
  if(e.target===lb||e.target.classList.contains('lbw')){lb.classList.remove('on');return}
  const b=e.target.closest('[data-a]');if(!b)return;e.preventDefault();const skip=ACT[b.dataset.a]?.(b.dataset.v,b);if(skip===1)return;save();render()});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')lb.classList.remove('on')});
-document.addEventListener('input',e=>{const el=e.target,f=el.dataset?.f,ws=el.dataset?.ws,pm=el.dataset?.pm;
+document.addEventListener('input',e=>{if(e.target.dataset?.jm){const[i,k]=e.target.dataset.jm.split('.');const m=J().ms[+i];if(m){m[k]=e.target.value;save()}return}const el=e.target,f=el.dataset?.f,ws=el.dataset?.ws,pm=el.dataset?.pm;
  if(pm){const[id,k]=pm.split('.');S.phm=S.phm||{};const m=S.phm[id]=S.phm[id]||{};const ph=PH.find(x=>x.id==id);if(k=='d'){if(!el.value)return;m.d=el.value;if(ph)ph.d=el.value;PH.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);save();render();return}m.c=el.value;if(ph)ph.c=el.value;save();return}
  if(ws&&S.draft){const[i,j,k]=ws.split('.');const s=S.draft.ex[+i]?.sets[+j];if(s){s[k]=Math.max(0,+String(el.value).replace(',','.')||0);save()}return}
  if(!f)return;const v=el.value;
- if(f=='gift')S.cycle.gift=v;else if(f=='cstart'){if(v){S.cycle.start=v;save();render()}return}else if(f=='wdate'){if(S.draft)S.draft.d=v}
+ if(f=='gift')S.cycle.gift=v;else if(f=='jname'){J().name=v}else if(f=='jstart'){if(v){J().start=v;save();render()}return}else if(f=='cstart'){if(v){S.cycle.start=v;save();render()}return}else if(f=='wdate'){if(S.draft)S.draft.d=v}
  else{const D=day(today());if(f.startsWith('win'))D.wins[+f.slice(3)]=v;else D[f]=v}save()});
 document.addEventListener('change',e=>{const k=e.target.dataset?.up;if(!k||!e.target.files[0])return;addPhoto(e.target.files[0],k)});
 document.addEventListener('submit',e=>{const fm=e.target,k=fm.dataset.form;if(!k)return;e.preventDefault();const o=Object.fromEntries(new FormData(fm)),t=today();
+ if(k=='jadd'){const d=Math.round(+o.d);if(d>0&&!J().ms.some(m=>m.d==d))J().ms.push({d,me:'',him:'',got:false})}
  if(k=='addtask')S.tasks.push({id:uid(),t:o.t.trim(),d:o.d,g:o.g,done:false});
  if(k=='addlater')S.later.push({id:uid(),t:o.t.trim()});
  if(k=='addhab')S.habits.push({id:uid(),t:o.t.trim(),k:o.k});
