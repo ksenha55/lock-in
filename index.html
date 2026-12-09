@@ -3,17 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="lock in">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
 <title>lock in</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232F6FED'/%3E%3Cpath d='M12 15v-3a4 4 0 0 1 8 0v3' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3Crect x='9' y='14' width='14' height='10' rx='3.5' fill='white'/%3E%3Ccircle cx='16' cy='19' r='1.8' fill='%232F6FED'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: светлое, воздушное личное пространство — спокойно и собранно
+/* VOICE: светлое, воздушное личное пространство – спокойно и собранно
    IDEA: стеклянные плашки над белым листом, сквозь которые просвечивают мягкие голубые пятна
    PICTURE: пастельные стеклянные показатели, ёжик-талисман, сегментная шкала копилки
    COLOUR and TYPE: белый фон, плашки голубые, серо-голубые и сиренево-синие с эффектом стекла; синий #2F6FED и бирюзовый для второго ряда; Inter
-   LAYOUT: боковое меню слева (на телефоне — снизу), заголовок страницы, ряд из 4 показателей, сетка карточек с большими отступами */
+   LAYOUT: боковое меню слева (на телефоне – снизу), заголовок страницы, ряд из 4 показателей, сетка карточек с большими отступами */
 :root{color-scheme:light dark;
 --bg:light-dark(#FFFFFF,#0E121A);--card:light-dark(rgba(255,255,255,.62),rgba(30,38,56,.55));--soft:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.06));
 --ink:light-dark(#121A2E,#EEF2F9);--mute:light-dark(#66708A,#9DA8BE);--line:light-dark(rgba(120,140,180,.18),rgba(255,255,255,.1));
@@ -39,6 +46,48 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 </head>
 <body>
+<style>
+.deco{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.deco svg,.deco i{position:absolute}
+.b1{width:clamp(180px,22vw,300px);top:-70px;right:-60px;opacity:.55;transform:rotate(8deg)}
+.b2{width:clamp(140px,16vw,220px);bottom:-60px;left:-50px;opacity:.45;transform:rotate(-12deg)}
+.b3{width:clamp(70px,7vw,110px);top:46%;right:3%;opacity:.35}
+.orb{border-radius:50%;filter:blur(28px)}
+.o1{width:180px;height:180px;top:58%;left:30%;background:light-dark(rgba(150,180,255,.45),rgba(90,130,240,.25))}
+.o2{width:140px;height:140px;top:14%;left:46%;background:light-dark(rgba(190,170,255,.4),rgba(140,110,240,.22))}
+.o3{width:120px;height:120px;bottom:8%;right:22%;background:light-dark(rgba(130,215,240,.45),rgba(60,160,200,.22))}
+.spk{fill:light-dark(#6F9BEA,#9DBDFF)}
+.s1{width:22px;top:12%;left:24%;opacity:.8}.s2{width:14px;top:22%;right:18%;opacity:.7;fill:#B9A8FF}
+.s3{width:18px;top:70%;left:20%;opacity:.7}.s4{width:12px;bottom:18%;right:8%;opacity:.8;fill:#B9A8FF}
+.s5{width:26px;top:38%;left:58%;opacity:.45}.s6{width:16px;top:84%;left:52%;opacity:.6;fill:#7FD3F0}
+.dot{width:8px;height:8px;border-radius:50%;background:light-dark(rgba(111,155,234,.55),rgba(157,189,255,.4))}
+.d1{top:18%;left:36%}.d2{top:62%;right:30%;width:6px;height:6px}.d3{bottom:28%;left:12%;width:10px;height:10px;background:rgba(185,168,255,.5)}.d4{top:32%;right:6%;width:5px;height:5px}
+@keyframes tw{0%,100%{transform:scale(1) rotate(0);opacity:var(--o,.7)}50%{transform:scale(.6) rotate(20deg);opacity:.25}}
+.spk{animation:tw 4.5s ease-in-out infinite}.s2{animation-delay:-1s}.s3{animation-delay:-2s}.s4{animation-delay:-3s}.s5{animation-delay:-1.5s}.s6{animation-delay:-2.6s}
+.head{position:relative}
+.hsp{position:absolute;pointer-events:none;fill:light-dark(#7C9EF0,#9DBDFF)}
+.hsp.a{width:20px;top:-10px;left:clamp(60px,9vw,84px)}.hsp.b{width:12px;top:16px;left:calc(clamp(60px,9vw,84px) + 22px);fill:#B9A8FF}
+.st::after{content:"";position:absolute;width:46px;height:46px;border-radius:50%;bottom:-10px;right:30%;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.06));filter:blur(14px);pointer-events:none}
+.brand .lslot{display:inline-grid;place-items:center}.brand .limg{width:40px;height:40px;border-radius:50%;object-fit:contain;background:#fff;box-shadow:0 4px 14px rgba(47,111,237,.18)}
+@media(max-width:900px){.brand .limg{width:34px;height:34px}.b3,.s5,.o2{display:none}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gBurst" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9DBDFF"/><stop offset="1" stop-color="#B9A8FF"/></linearGradient>
+<linearGradient id="gBurst2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FD3F0"/><stop offset="1" stop-color="#6F9BEA"/></linearGradient>
+<path id="burst" d="M0.0 -50.0L3.4 -12.6L25.0 -43.3L9.2 -9.2L43.3 -25.0L12.6 -3.4L50.0 0.0L12.6 3.4L43.3 25.0L9.2 9.2L25.0 43.3L3.4 12.6L0.0 50.0L-3.4 12.6L-25.0 43.3L-9.2 9.2L-43.3 25.0L-12.6 3.4L-50.0 0.0L-12.6 -3.4L-43.3 -25.0L-9.2 -9.2L-25.0 -43.3L-3.4 -12.6Z"/><path id="spark" d="M0-10C1.2-3 3-1.2 10 0 3 1.2 1.2 3 0 10-1.2 3-3 1.2-10 0-3-1.2-1.2-3 0-10Z"/></defs></svg>
+<div class="deco" aria-hidden="true">
+ <svg class="b1" viewBox="-50 -50 100 100"><use href="#burst" fill="url(#gBurst)"/></svg>
+ <svg class="b2" viewBox="-50 -50 100 100"><use href="#burst" fill="url(#gBurst2)"/></svg>
+ <svg class="b3" viewBox="-50 -50 100 100"><use href="#burst" fill="url(#gBurst)"/></svg>
+ <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
+ <svg class="spk s1" viewBox="-10 -10 20 20"><use href="#spark"/></svg>
+ <svg class="spk s2" viewBox="-10 -10 20 20"><use href="#spark"/></svg>
+ <svg class="spk s3" viewBox="-10 -10 20 20"><use href="#spark"/></svg>
+ <svg class="spk s4" viewBox="-10 -10 20 20"><use href="#spark"/></svg>
+ <svg class="spk s5" viewBox="-10 -10 20 20"><use href="#spark"/></svg>
+ <svg class="spk s6" viewBox="-10 -10 20 20"><use href="#spark"/></svg>
+ <i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i><i class="dot d4"></i>
+</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
@@ -104,7 +153,7 @@ body{padding-bottom:96px}}
 </style>
 <div class="app">
 <aside class="side"><div class="sp">
-  <div class="brand"><svg><use href="#logo"/></svg>lock in</div>
+  <div class="brand"><span class="lslot" id="lslot"><svg><use href="#logo"/></svg></span>lock in</div>
   <nav class="snav" aria-label="Разделы">
    <a class="si" href="#home" data-n="home"><svg><use href="#ic-home"/></svg>Главная</a>
    <a class="si" href="#goals" data-n="goals"><svg><use href="#ic-target"/></svg>Цели</a>
@@ -274,15 +323,14 @@ details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;alig
 <div id="tip" role="tooltip"></div><div id="toast" role="status"></div><canvas id="cf" aria-hidden="true"></canvas>
 <div id="lb" role="dialog" aria-label="Фото"><button data-a="lbclose" aria-label="Закрыть">×</button><div class="lbw"><img alt=""><p id="lbc"></p></div></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
 <script>
 {
 /* ================== хранилище ==================
-   Записи — в localStorage, фото — в IndexedDB этого браузера.
-   Следующий шаг — Supabase: заменить load()/save() и функции фото. */
+   Записи – в localStorage, фото – в IndexedDB этого браузера.
+   Следующий шаг – Supabase: заменить load()/save() и функции фото. */
 const KEY='lockin-site-v1';
 /* ===== Облако (Supabase). Можно вписать сюда, тогда на новых устройствах не придётся вводить вручную. ===== */
-const CFG={url:'https://uvbfknxqjpgoccttnyote.supabase.co',key:'sb_publishable_KjLu_Sc8eBlwqOTJmlZecQ_1fuYx_U8'};
+const CFG={url:'',key:''};
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const P=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
@@ -309,7 +357,7 @@ const DIRN={study:'Учёба',bella:'Проект с Беллой',body:'Тел
 const TAGN={core:'lock-in',grow:'рост',once:'разово',care:'уход',meas:'замер'};
 const GOALS=[
  {id:'study',main:1,dir:'Становлюсь психологом, который правда понимает материал',it:[['core','Учёба, минимум 5 минут'],['core','Профессиональное чтение, минимум 1 страница'],['grow','Сфокусированная учёба, в среднем 2–3 часа в день'],['grow','Учить по-настоящему: карточки, тесты, схемы, кейсы, практика'],['once','Зимняя сессия на 4 и 5, сохранить стипендию'],['grow','Фильмы и сериалы от преподавателя, фоном']]},
- {id:'bella',main:1,dir:'Довожу наш с Беллой проект до людей',it:[['grow','Минимум 3 часа в неделю: материалы и отчёты. В сессию — 1 час']]},
+ {id:'bella',main:1,dir:'Довожу наш с Беллой проект до людей',it:[['grow','Минимум 3 часа в неделю: материалы и отчёты. В сессию – 1 час']]},
  {id:'body',main:1,dir:'Сильное тело, в котором мне хорошо и много энергии',it:[['core','Сахний, минимум 5 минут'],['core','Отжимания с колен, минимум 5'],['meas','Лесенка отжиманий до 10–15 полных'],['grow','Силовые 2–3 раза в неделю, циклы по 6 недель'],['grow','Растяжка, без цели в цифрах'],['grow','10 000 шагов в дни без силовых'],['meas','Вес, обхваты, фото раз в месяц'],['grow','Дневник питания до приёма у гастроэнтеролога'],['care','Железо 3 месяца, схема с врачом'],['meas','Ферритин до и после, энергия 1–5'],['care','Гель на шрамы']]},
  {id:'care',dir:'Учусь быть на своей стороне',it:[['once','Найти психолога и начать работу'],['grow','Свидание с собой раз в неделю']]},
  {id:'money',dir:'Расхламляюсь и коплю на камеру для влогов',it:[['grow','Авито и ВБ Ресейл, выручка в копилку'],['grow','Часть стипендии в копилку'],['meas','Камера: 75 000 ₽ к финишу lock-in'],['grow','Разбор фото и видео по папкам, понемногу'],['grow','Расхламление раз в месяц']]},
@@ -319,7 +367,7 @@ const QS=['Какая привычка держится легче всего? �
 const CPS=[[30,'первая короткая рефлексия'],[66,'подарок за привычки'],[90,'половина пути, большая рефлексия'],[120,'короткая рефлексия'],[150,'короткая рефлексия'],[180,'финиш и камера']];
 const EXDEF=[{n:'Присед',w:1},{n:'Выпады',w:1},{n:'Ягодичный мост',w:1},{n:'Румынская тяга',w:1},{n:'Тяга гантели в наклоне',w:1},{n:'Жим гантелей',w:1},{n:'Махи в стороны',w:1},{n:'Отжимания',w:0},{n:'Планка',w:0,u:'сек'},{n:'Скручивания',w:0}];
 
-function fresh(){return{v:3,settings:{name:'Ксения',mission:'Понимающая, поддерживающая, живая, с юмором — и правда помогаю людям',lockStart:'2026-12-05',sessStart:'2026-12-26',sessEnd:'2027-01-21',studyGoal:14,bellaGoal:3,bellaSess:1,camera:75000,demo:false},
+function fresh(){return{v:3,settings:{name:'Ксения',mission:'Понимающая, поддерживающая, живая, с юмором – и правда помогаю людям',lockStart:'2026-12-05',sessStart:'2026-12-26',sessEnd:'2027-01-21',studyGoal:14,bellaGoal:3,bellaSess:1,camera:75000,camName:'DJI Osmo Pocket 4 Creator Combo',demo:false},
  habits:[{id:'read30',t:'Чтение 30+ минут',k:'grow'},{id:'chess',t:'Шахматы',k:'grow'},{id:'steps',t:'10 000 шагов',k:'grow'},{id:'stretch',t:'Растяжка',k:'grow'},{id:'avito',t:'Авито и ВБ',k:'grow'},{id:'food',t:'Дневник питания',k:'grow'},{id:'iron',t:'Железо',k:'care'},{id:'gel',t:'Гель на шрамы',k:'care'}],
  days:{},weeks:{},tasks:[
   {id:uid(),t:'Записаться к гастроэнтерологу',d:'2026-12-12',g:'body',done:false},
@@ -352,11 +400,11 @@ function save(){S.rev=Date.now();saveLocal();if(CLOUD){setSync('busy','сохр�
 function setSync(c,t){const el=document.getElementById('sync');if(!el)return;el.className=c;el.innerHTML=`<i></i>${t}`}
 async function push(){if(!CLOUD||pushing)return;pushing=true;clearTimeout(pushT);
  try{const {error}=await sb.from('kabinet').upsert({user_id:USER.id,data:S,updated_at:new Date().toISOString()});if(error)throw error;try{localStorage.setItem('lockin-synced',USER.id)}catch(x){}setSync('ok','сохранено в облаке')}
- catch(e){setSync('bad','нет связи — сохранено на устройстве');pushT=setTimeout(push,15000)}finally{pushing=false}}
+ catch(e){setSync('bad','нет связи – сохранено на устройстве');pushT=setTimeout(push,15000)}finally{pushing=false}}
 async function pull(){if(!CLOUD)return;try{const {data,error}=await sb.from('kabinet').select('data').eq('user_id',USER.id).maybeSingle();if(error)throw error;
  const first=localStorage.getItem('lockin-synced')!==USER.id;
  if(data&&data.data&&(first||(data.data.rev||0)>(S.rev||0))){S=norm(data.data);localStorage.setItem('lockin-synced',USER.id);saveLocal();URLS={};await loadPH();render();setSync('ok','сохранено в облаке')}
- else if(!data||(S.rev||0)>(data.data?.rev||0))await push();else setSync('ok','сохранено в облаке')}catch(e){setSync('bad','нет связи — сохранено на устройстве')}}
+ else if(!data||(S.rev||0)>(data.data?.rev||0))await push();else setSync('ok','сохранено в облаке')}catch(e){setSync('bad','нет связи – сохранено на устройстве')}}
 function norm(o){const fr=fresh();o.habits=o.habits||fr.habits;o.exlist=o.exlist||fr.exlist;o.ui=o.ui||{pk:'body'};o.photos=o.photos||[];o.phm=o.phm||{};o.timer=o.timer||fr.timer;return o}
 function cfg(){try{const c=JSON.parse(localStorage.getItem('lockin-cfg')||'null');if(c&&c.url&&c.key)return c}catch(e){}return CFG.url&&CFG.key?CFG:null}
 const gate=document.getElementById('gate'),gatec=document.getElementById('gatec');
@@ -378,13 +426,8 @@ gate.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,o=O
  const em=o.email.trim(),pw=o.pw;if(btn)btn.disabled=true;
  try{if(btn&&btn.value=='up'){const {data,error}=await sb.auth.signUp({email:em,password:pw});if(error)throw error;if(!data.session)return showGate('login','Аккаунт создан. Подтверди почту по ссылке из письма и войди.',em)}
   else{const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error}
-  await boot()}catch(x){const m=x.message||'';showGate('login',/Invalid login/i.test(m)?'Неверная почта или пароль':/already registered/i.test(m)?'Такой аккаунт уже есть — нажми «Войти»':/Email not confirmed/i.test(m)?'Сначала подтверди почту по ссылке из письма':(m||'Не получилось войти'),em)}finally{if(btn)btn.disabled=false}});
-async function boot(){const c=cfg();
- if(!c){showGate('setup');return}
- if(c.local||!window.supabase){if(!window.supabase&&!c.local)say('Облако не загрузилось — работаю на устройстве');hideGate();CLOUD=false;await loadPH();render();return}
- try{sb=sb||window.supabase.createClient(c.url,c.key,{auth:{persistSession:true,autoRefreshToken:true}});const {data:{session}}=await sb.auth.getSession();
-  if(!session){showGate('login');return}USER=session.user;CLOUD=true;hideGate();render();setSync('busy','синхронизирую…');await pull();await loadPH();render()}
- catch(x){showGate('setup','Не получилось подключиться. Проверь адрес и ключ.')}}
+  await boot()}catch(x){const m=x.message||'';showGate('login',/Invalid login/i.test(m)?'Неверная почта или пароль':/already registered/i.test(m)?'Такой аккаунт уже есть – нажми «Войти»':/Email not confirmed/i.test(m)?'Сначала подтверди почту по ссылке из письма':(m||'Не получилось войти'),em)}finally{if(btn)btn.disabled=false}});
+async function boot(){hideGate();CLOUD=false;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}await loadPH();render()}
 document.addEventListener('visibilitychange',()=>{if(!CLOUD)return;if(document.visibilityState=='hidden'){if(pushT){push()}}else if(!pushT&&!pushing)pull()});
 addEventListener('online',()=>{if(CLOUD)push()});
 let S=norm(load()||fresh());S.ui=S.ui||{pk:'body'};if(S.cycle&&S.cycle.n==1&&S.cycle.start=='2026-12-07')S.cycle.start='2026-11-30';S.exlist=S.exlist||EXDEF.map(e=>({...e}));saveLocal();
@@ -405,7 +448,7 @@ async function addPhoto(file,kind){if(CLOUD){try{say('Загружаю фото�
  if(!PHOK)return say('В этом браузере фото не сохраняются');try{const blob=await shrink(file);if(kind.startsWith('pic-'))for(const o of PH.filter(p=>p.kind==kind))await tx('readwrite',s=>s.delete(o.id));await tx('readwrite',s=>s.put({id:uid(),d:today(),kind,blob}));await loadPH();render();say('Фото добавлено')}catch(e){say('Не получилось загрузить фото')}}
 async function delPhoto(id,quiet){if(CLOUD){const p=(S.photos||[]).find(x=>x.id==id);if(p){await sb.storage.from('photos').remove([p.path]);delete URLS[p.path]}S.photos=(S.photos||[]).filter(x=>x.id!=id);if(S.phm)delete S.phm[id];save();if(!quiet){await loadPH();render()}return}
  await tx('readwrite',s=>s.delete(id));if(!quiet){await loadPH();render()}}
-const capOf=p=>fmtD(p.d)+(p.c?' — '+p.c:'');
+const capOf=p=>fmtD(p.d)+(p.c?' – '+p.c:'');
 const phRow=(p,date=1)=>`<li><img src="${p.url}" data-full="${p.url}" data-cap="${esc(capOf(p))}" alt="" class="prow"><span class="grow">${date?`<input type="date" value="${p.d}" data-pm="${p.id}.d" aria-label="Дата фото" style="min-height:38px;padding:6px 10px;margin-bottom:6px">`:''}<input type="text" value="${esc(p.c)}" data-pm="${p.id}.c" placeholder="Подпись" style="min-height:38px;padding:6px 10px"></span><button class="x" data-a="delph" data-v="${p.id}" aria-label="Удалить фото">×</button></li>`;
 const upBtn=(kind,txt,cls='btn')=>`<label class="${cls} up">${txt}<input type="file" accept="image/*" data-up="${kind}"></label>`;
 let MI=0;
@@ -420,8 +463,9 @@ const lockEnd=()=>add(S.settings.lockStart,179);
 const lockDay=t=>dd(S.settings.lockStart,t)+1;
 const total=()=>S.savings.reduce((a,b)=>a+(+b.a||0),0);
 function weekSum(ws,cat){let m=0;for(let i=0;i<7;i++)m+=dayR(add(ws,i)).focus?.[cat]||0;return m}
-const head=(h,sub,pic,chips='',key='x')=>{const own=PH.filter(p=>p.kind=='pic-'+key).pop();return `<section class="head"><div class="hl"><div class="pic">${own?`<img class="pimg" src="${own.url}" alt="">`:`<svg><use href="#${pic}"/></svg>`}<label class="pe" title="Поставить свою картинку" aria-label="Поставить свою картинку"><svg><use href="#ic-photo"/></svg><input type="file" accept="image/*" data-up="pic-${key}"></label></div><div><h1>${h}</h1>${sub?`<p class="sub">${sub}</p>`:''}</div></div><div class="hr">${chips}</div></section>`};
+const head=(h,sub,pic,chips='',key='x')=>{const own=PH.filter(p=>p.kind=='pic-'+key).pop();return `<section class="head"><svg class="hsp a" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#spark"/></svg><svg class="hsp b" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#spark"/></svg><div class="hl"><div class="pic">${own?`<img class="pimg" src="${own.url}" alt="">`:`<svg><use href="#${pic}"/></svg>`}<label class="pe" title="Поставить свою картинку" aria-label="Поставить свою картинку"><svg><use href="#ic-photo"/></svg><input type="file" accept="image/*" data-up="pic-${key}"></label></div><div><h1>${h}</h1>${sub?`<p class="sub">${sub}</p>`:''}</div></div><div class="hr">${chips}</div></section>`};
 const stats=a=>`<div class="stats">${a.map(([lab,b,foot,ic],i)=>`<div class="st${i==0?' hot':''}"><div class="lab">${lab}</div><span class="ic"><svg><use href="#${ic}"/></svg></span><b>${b}</b><div class="foot">${foot}</div></div>`).join('')}</div>`;
+const backupNote=()=>{const n=Object.keys(S.days).length;if(n<3)return'';const last=S.lastBackup;if(last&&dd(last,today())<7)return'';return `<div class="note" style="margin:-8px 0 24px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>${last?'Последней копии уже '+dd(last,today())+' '+plural(dd(last,today()),'день','дня','дней')+'.':'Ты ещё ни разу не сохраняла копию.'} Сохрани, чтобы записи и фото не потерялись.</span><button class="btn" data-a="export">Сохранить копию</button></div>`};
 const demoLine=()=>S.settings.demo?`<p class="demo">Сейчас тут примеры, чтобы было видно, как всё работает. Сотри их в настройках, когда начнёшь вести по-настоящему.</p>`:'';
 const meter=(name,val,max,txt,cls='')=>`<div class="meter"><div class="h">${name}<span>${txt}</span></div><div class="track"><i class="${cls}" style="width:${Math.min(100,max?val/max*100:0)}%"></i></div></div>`;
 const delta=(a,b,f)=>{const d=a-b;if(!b&&!a)return'';return `<span class="dl ${d>=0?'u':'d'}">${d>=0?'↑':'↓'} ${f(Math.abs(d))}</span>`};
@@ -434,12 +478,12 @@ function vHome(){const t=today(),D=day(t),st=S.settings,h=new Date().getHours(),
  const wcount=S.workouts.filter(w=>w.d>=ws&&w.d<=add(ws,6)).length,tm=S.timer,run=!!tm.start,dph=PH.filter(p=>p.kind=='day'&&p.d==t),tot=total();
  const chips=`<span class="chip"><svg><use href="#ic-cal"/></svg>${WD[dt.getDay()]}, ${dt.getDate()} ${MON[dt.getMonth()]}</span>${sm?'<span class="chip b">Режим сессии</span>':toS>0?`<span class="chip">до сессии ${toS} ${plural(toS,'день','дня','дней')}</span>`:''}`;
  return head(`${gr}, <span>${esc(st.name)}</span>`,`«${esc(st.mission)}»`,pic,chips,'home')+
- stats([['Lock in 180',ld>0&&ld<=180?`День ${ld}`:ld<=0?'Скоро':'Финиш',`финиш ${fmtD(lockEnd())}`,'ic-flag'],['Фокус сегодня',hm(fm),`вчера: ${hm(fy)}`+delta(fm,fy,hm),'ic-clock'],['Привычки сегодня',`${habN(t)}/${S.habits.length}`,`вчера: ${habN(add(t,-1))}`,'ic-check'],['Копилка на камеру',rub(tot),`${Math.round(tot/st.camera*100)}% от цели`,'ic-cam']])+demoLine()+
+ stats([['Lock in 180',ld>0&&ld<=180?`День ${ld}`:ld<=0?'Скоро':'Финиш',`финиш ${fmtD(lockEnd())}`,'ic-flag'],['Фокус сегодня',hm(fm),`вчера: ${hm(fy)}`+delta(fm,fy,hm),'ic-clock'],['Привычки сегодня',`${habN(t)}/${S.habits.length}`,`вчера: ${habN(add(t,-1))}`,'ic-check'],['Копилка на камеру',rub(tot),`${Math.round(tot/st.camera*100)}% от цели`,'ic-cam']])+demoLine()+backupNote()+
  `<div class="cols"><div class="stackc">
  <section class="card"><h2>Утро</h2><p class="hint">Сначала ритуал, потом план на день.</p>
   <div class="pills">${RIT.map(r=>`<button class="pill" data-a="rit" data-v="${r.id}" aria-pressed="${!!D.rit[r.id]}">${r.t}</button>`).join('')}</div>
   <div class="lbl">Энергия</div><div class="en">${[1,2,3,4,5].map(n=>`<button data-a="energy" data-v="${n}" aria-pressed="${D.energy==n}" aria-label="Энергия ${n}">${n}</button>`).join('')}</div>
-  ${D.energy&&D.energy<=2?'<p class="note">Тяжёлый день. Сделай минимумы и одно главное дело — этого достаточно.</p>':''}
+  ${D.energy&&D.energy<=2?'<p class="note">Тяжёлый день. Сделай минимумы и одно главное дело – этого достаточно.</p>':''}
   <div class="lbl">Одно главное дело</div><input type="text" data-f="main" value="${esc(D.main)}" placeholder="Если сегодня сделаю только одно…">
  </section>
  <section class="card"><h2>Привычки</h2><p class="hint">Делаю и отмечаю. Пропуск ничего не ломает. Список меняется в настройках.</p>
@@ -476,7 +520,7 @@ function vHome(){const t=today(),D=day(t),st=S.settings,h=new Date().getHours(),
 function vGoals(){const t=today(),open=S.tasks.filter(x=>!x.done).length,left=dd(t,lockEnd()),over=S.tasks.filter(x=>!x.done&&x.d&&x.d<t).length;
  const card=g=>`<section class="card goal${g.main?' main':''}"><div class="ch"><h2>${DIRN[g.id]}</h2>${g.main?'<span class="chip b">главное</span>':'<span class="chip">фон</span>'}</div>
   <p class="dir">${esc(g.dir)}</p><ul class="sys">${g.it.map(([k,x])=>`<li><span class="tag ${k}">${TAGN[k]}</span><span>${esc(x)}</span></li>`).join('')}</ul></section>`;
- return head('Цели на сезон','Направление жизни: готовлю почву для жизни вместе — здоровье и пространство.','il-sprout',`<span class="chip"><svg><use href="#ic-flag"/></svg>финиш ${fmtD(lockEnd())}</span>`,'goals')+
+ return head('Цели на сезон','Направление жизни: готовлю почву для жизни вместе – здоровье и пространство.','il-sprout',`<span class="chip"><svg><use href="#ic-flag"/></svg>финиш ${fmtD(lockEnd())}</span>`,'goals')+
  stats([['Главных направлений','3','учёба, проект, тело','ic-target'],['Разовых задач открыто',open,over?`просрочено: ${over}`:'без просрочек','ic-check'],['До финиша',`${left} ${plural(left,'день','дня','дней')}`,`из 180`,'ic-flag'],['Идей в «потом»',LATER.length+S.later.length,'ждут своего сезона','ic-cal']])+
  `<section class="card" style="margin-bottom:16px"><div class="ch"><div><h2>Вдохновение</h2><p class="hint">Фото и картинки, которые заряжают на этот сезон.</p></div>${upBtn('insp','Добавить','btn ghost')}</div>
   ${PH.some(p=>p.kind=='insp')?`<div class="insp">${PH.filter(p=>p.kind=='insp').map(p=>`<figure class="th2"><img src="${p.url}" data-full="${p.url}" alt=""><button class="x" data-a="delph" data-v="${p.id}" aria-label="Удалить">×</button></figure>`).join('')}</div>`:hog('Пока пусто. Добавь фото людей и вещей, которые тебя вдохновляют.')}</section>
@@ -500,13 +544,13 @@ function workoutCard(){const t=today(),Dr=S.draft;
  const hist=S.workouts.slice().sort((a,b)=>a.d<b.d?1:-1).slice(0,6).map(w=>`<li><span class="grow">${fmtD(w.d)}<small>${w.ex?w.ex.map(e=>`${esc(e.n)}: ${setsTxt(e)}`).join(' · '):esc(w.x)}</small></span><button class="x" data-a="delw" data-v="${w.id}" aria-label="Удалить">×</button></li>`).join('');
  if(!Dr)return `<section class="card span2"><div class="ch"><div><h2>Тренировка</h2><p class="hint">Выбираешь дату и упражнения, потом плюс-минус: подходы, повторы, вес. Прошлые цифры подставятся сами.</p></div></div>
   <div class="row"><button class="btn" data-a="wnew">Начать запись тренировки</button>${S.workouts.some(w=>w.ex)?'<button class="btn ghost" data-a="wrep">Повторить прошлую</button>':''}</div>
-  ${hist?`<div class="lbl">Последние тренировки</div><ul class="list">${hist}</ul>`:`<div style="margin-top:12px">${hog(today()<S.cycle.start?'Тренировок пока нет. Цикл начнётся '+fmtD(S.cycle.start)+'.':'Тренировок пока нет. Цикл идёт с '+fmtD(S.cycle.start)+' — занеси уже сделанные, дату можно выбрать.')}</div>`}</section>`;
+  ${hist?`<div class="lbl">Последние тренировки</div><ul class="list">${hist}</ul>`:`<div style="margin-top:12px">${hog(today()<S.cycle.start?'Тренировок пока нет. Цикл начнётся '+fmtD(S.cycle.start)+'.':'Тренировок пока нет. Цикл идёт с '+fmtD(S.cycle.start)+' – занеси уже сделанные, дату можно выбрать.')}</div>`}</section>`;
  const inDr=new Set(Dr.ex.map(e=>e.n));
  return `<section class="card span2"><div class="ch"><h2>Новая тренировка</h2></div><div class="lbl" style="margin-top:6px">Дата тренировки</div><input type="date" data-f="wdate" value="${Dr.d}" style="max-width:220px">
   <div class="lbl">Добавь упражнения</div><div class="pills">${S.exlist.map(e=>`<button class="pill sm" data-a="wadd" data-v="${esc(e.n)}" aria-pressed="${inDr.has(e.n)}">${esc(e.n)}</button>`).join('')}</div>
   <form data-form="addex" class="row" style="margin-top:8px"><input type="text" name="n" placeholder="Своё упражнение" required><select name="w" style="flex:0 1 150px"><option value="1">с весом</option><option value="0">без веса</option><option value="s">на время</option></select><button class="btn ghost">Добавить</button></form>
   ${Dr.ex.map((e,i)=>{const L=lastOf(e.n);return `<div class="ex"><div class="eh">${esc(e.n)}<button class="x" data-a="wdelex" data-v="${i}" aria-label="Убрать упражнение">×</button></div>
-   <div class="last">${L?`В прошлый раз (${fmtD(L.d)}): ${setsTxt(L.e)}`:'Первый раз — запиши стартовые цифры'}</div>
+   <div class="last">${L?`В прошлый раз (${fmtD(L.d)}): ${setsTxt(L.e)}`:'Первый раз – запиши стартовые цифры'}</div>
    ${e.sets.map((s,j)=>`<div class="set"><span class="n">Подход ${j+1}<i> · ${e.u||'повт'}${e.w?' / кг':''}</i></span>${stepper(i,j,'r',s.r,e.u||'повт')}${e.w?stepper(i,j,'kg',s.kg,'кг'):''}<button class="x" data-a="wdelset" data-v="${i}.${j}" aria-label="Убрать подход">×</button></div>`).join('')}
    <button class="btn ghost" data-a="waddset" data-v="${i}" style="margin-top:8px;min-height:40px">+ подход</button></div>`}).join('')}
   <div class="row" style="margin-top:14px"><button class="btn" data-a="wsave" ${Dr.ex.length?'':'disabled'}>Сохранить тренировку</button><button class="btn ghost" data-a="wcancel">Отмена</button></div></section>`}
@@ -515,8 +559,8 @@ function vBody(){const t=today(),c=S.cycle,cw=S.workouts.filter(w=>w.d>=c.start)
  lp=S.pushups.slice().sort((a,b)=>a.d<b.d?1:-1)[0],cur=lp?lp.st:0,cycEnd=add(c.start,41),pk=S.ui.pk||'body',pl=PH.filter(p=>p.kind==pk),first=pl[0],last=pl[pl.length-1];
  const curW=t<c.start?-1:Math.floor(dd(c.start,t)/7);
  const weeks=Array.from({length:6},(_,i)=>{const ws=add(c.start,i*7),n=S.workouts.filter(w=>w.d>=ws&&w.d<=add(ws,6)).length;return `<div class="wk${i==curW?' now':''}${n>=2?' ok':''}"><b>${n}</b>нед ${i+1}</div>`}).join('');
- return head('Тело и здоровье','Сильное тело, в котором мне хорошо и много энергии.','il-kb',`<span class="chip"><svg><use href="#ic-dumb"/></svg>цикл ${c.n}: ${fmtD(c.start)} — ${fmtD(cycEnd)}</span>`,'body')+
- stats([[`Цикл силовых ${c.n}`,`${cw}/${c.target}`,t<c.start?`старт ${fmtD(c.start)}`:`неделя ${curW+1} из 6`,'ic-dumb'],['Последний вес',lastB&&lastB.w?num(lastB.w)+' кг':'—',lastB?fmtD(lastB.d):'нет записей','ic-scale'],['Отжимания',lp?lp.n+' раз':'—',LADDER[cur].toLowerCase(),'ic-chart'],['Фото прогресса',PH.filter(p=>p.kind!='day').length,'тело, складка, волосы','ic-photo']])+demoLine()+
+ return head('Тело и здоровье','Сильное тело, в котором мне хорошо и много энергии.','il-kb',`<span class="chip"><svg><use href="#ic-dumb"/></svg>цикл ${c.n}: ${fmtD(c.start)} – ${fmtD(cycEnd)}</span>`,'body')+
+ stats([[`Цикл силовых ${c.n}`,`${cw}/${c.target}`,t<c.start?`старт ${fmtD(c.start)}`:`неделя ${curW+1} из 6`,'ic-dumb'],['Последний вес',lastB&&lastB.w?num(lastB.w)+' кг':'–',lastB?fmtD(lastB.d):'нет записей','ic-scale'],['Отжимания',lp?lp.n+' раз':'–',LADDER[cur].toLowerCase(),'ic-chart'],['Фото прогресса',PH.filter(p=>p.kind!='day').length,'тело, складка, волосы','ic-photo']])+demoLine()+
  `<div class="grid">${workoutCard()}
  <section class="card"><h2>Цикл силовых ${c.n}</h2><p class="hint">6 недель, 2–3 тренировки в неделю. Потом mid-check и новый план.</p>
   ${meter('Тренировки',cw,c.target,`${cw} из ${c.target}`)}<div class="weeks">${weeks}</div>
@@ -527,22 +571,22 @@ function vBody(){const t=today(),c=S.cycle,cw=S.workouts.filter(w=>w.d>=c.start)
  <section class="card"><h2>Фото прогресса</h2><p class="hint">Раз в месяц. Слева первое фото, справа последнее.</p>
   <div class="pills">${PK.map(([k,n])=>`<button class="pill k sm" data-a="pk" data-v="${k}" aria-pressed="${pk==k}">${n}</button>`).join('')}</div>
   ${pl.length>=2?`<div class="cmp"><figure><img class="ph" src="${first.url}" data-full="${first.url}" data-cap="${esc(capOf(first))}" alt="Было"><figcaption>Было · ${esc(capOf(first))}</figcaption></figure><figure><img class="ph" src="${last.url}" data-full="${last.url}" data-cap="${esc(capOf(last))}" alt="Сейчас"><figcaption>Сейчас · ${esc(capOf(last))}</figcaption></figure></div>`:
-   pl.length==1?`<div class="cmp"><figure><img class="ph" src="${first.url}" data-full="${first.url}" data-cap="${esc(capOf(first))}" alt="Первое фото"><figcaption>${esc(capOf(first))}</figcaption></figure><div class="emp" style="flex-direction:column;justify-content:center;text-align:center"><svg><use href="#il-photo"/></svg><span>Через месяц добавь второе — появится сравнение</span></div></div>`:
-   `<div style="margin:12px 0">${hog('Пока нет фото. Добавь первое — через месяц будет с чем сравнить.')}</div>`}
+   pl.length==1?`<div class="cmp"><figure><img class="ph" src="${first.url}" data-full="${first.url}" data-cap="${esc(capOf(first))}" alt="Первое фото"><figcaption>${esc(capOf(first))}</figcaption></figure><div class="emp" style="flex-direction:column;justify-content:center;text-align:center"><svg><use href="#il-photo"/></svg><span>Через месяц добавь второе – появится сравнение</span></div></div>`:
+   `<div style="margin:12px 0">${hog('Пока нет фото. Добавь первое – через месяц будет с чем сравнить.')}</div>`}
   ${pl.length?`<details${pl.length<=2?' open':''}><summary>Все фото · дата и подпись (${pl.length})</summary><ul class="list">${pl.slice().reverse().map(p=>phRow(p)).join('')}</ul></details>`:''}
   <div style="margin-top:10px">${upBtn(pk,'Добавить фото')}</div>
  </section>
- <section class="card"><h2>Лесенка отжиманий</h2><p class="hint">Раз в две недели проверяй максимум на своей ступени. Цель — 10–15 полных.</p>
+ <section class="card"><h2>Лесенка отжиманий</h2><p class="hint">Раз в две недели проверяй максимум на своей ступени. Цель – 10–15 полных.</p>
   <div class="ladder">${LADDER.map((s,i)=>`<div class="step${i==cur?' on':i<cur?' past':''}"><span>${i+1}. ${s}</span><span>${i==cur&&lp?lp.n+' раз':''}</span></div>`).reverse().join('')}</div>
   <form data-form="addp" class="row" style="margin-top:12px"><select name="st">${LADDER.map((s,i)=>`<option value="${i}"${i==cur?' selected':''}>${s}</option>`).join('')}</select><input type="number" name="n" min="0" placeholder="Максимум" required><button class="btn">Записать</button></form>
   <div class="fig" data-ch="push" style="min-height:180px;margin-top:12px"></div>
  </section>
- <section class="card"><h2>Замеры</h2><p class="hint">Вес раз в неделю, обхваты раз в две недели. Вес — один замер из многих, не цель.</p>
+ <section class="card"><h2>Замеры</h2><p class="hint">Вес раз в неделю, обхваты раз в две недели. Вес – один замер из многих, не цель.</p>
   <form data-form="addb"><div class="row"><input type="date" name="d" value="${t}" required><input type="number" name="w" step="0.1" placeholder="Вес, кг"></div><div class="row" style="margin-top:8px"><input type="number" name="wa" step="0.5" placeholder="Талия, см"><input type="number" name="hi" step="0.5" placeholder="Бёдра, см"><input type="number" name="ch" step="0.5" placeholder="Грудь, см"></div><button class="btn" style="margin-top:8px">Записать</button></form>
   ${measCmp()}<div class="fig" data-ch="weight" style="margin-top:12px"></div>
   <details><summary>Все замеры</summary><ul class="list">${S.body.slice().sort((a,b)=>a.d<b.d?1:-1).map(b=>`<li><span class="grow">${fmtD(b.d)}<small>${b.w?b.w+' кг':''}${b.wa?' · талия '+b.wa:''}${b.hi?' · бёдра '+b.hi:''}${b.ch?' · грудь '+b.ch:''}</small></span><button class="x" data-a="delb" data-v="${b.id}" aria-label="Удалить">×</button></li>`).join('')}</ul></details>
  </section>
- <section class="card"><h2>Ферритин</h2><p class="hint">До курса железа и после. График энергии — в «Прогрессе».</p>
+ <section class="card"><h2>Ферритин</h2><p class="hint">До курса железа и после. График энергии – в «Прогрессе».</p>
   ${S.ferritin.length?`<ul class="list">${S.ferritin.map(f=>`<li><span class="grow">${fmtD(f.d)}<small>${esc(f.v)} нг/мл</small></span><button class="x" data-a="delf" data-v="${f.id}" aria-label="Удалить">×</button></li>`).join('')}</ul>`:hog('Анализов пока нет')}
   <form data-form="addf" class="row" style="margin-top:10px"><input type="date" name="d" value="${t}" required><input type="number" name="v" step="0.1" placeholder="нг/мл" required><button class="btn">Добавить</button></form>
  </section></div>`}
@@ -554,7 +598,7 @@ function gauge(p){const N=20,cx=150,cy=150,r=110,sp=180/N,h=r*sp*Math.PI/180-5;l
  return `<svg viewBox="0 0 300 170" role="img" aria-label="Накоплено ${Math.round(p*100)} процентов">${s}</svg>`}
 function vMoney(){const t=today(),st=S.settings,tot=total(),goal=st.camera,p=Math.min(1,tot/goal),first=S.savings.map(s=>s.d).sort()[0]||t,weeks=Math.max(1,dd(first,t)/7),per=tot/weeks,left=Math.max(0,dd(t,lockEnd())/7),fc=tot+per*left;
  const mth=S.savings.filter(s=>s.d.slice(0,7)==t.slice(0,7)).reduce((a,b)=>a+b.a,0);
- return head('Копилка на камеру','DJI Osmo Pocket 4P Vlog Kit — главный приз в конце lock-in.','il-cam',`<span class="chip"><svg><use href="#ic-flag"/></svg>к ${fmtD(lockEnd())}</span>`,'money')+
+ return head('Копилка на камеру',`${esc(st.camName||'DJI Osmo Pocket 4 Creator Combo')} – главный приз в конце lock-in.`,'il-cam',`<span class="chip"><svg><use href="#ic-flag"/></svg>к ${fmtD(lockEnd())}</span>`,'money')+
  stats([['Накоплено',rub(tot),`из ${rub(goal)}`,'ic-cam'],['Осталось',rub(Math.max(0,goal-tot)),`${Math.round((1-p)*100)}% пути`,'ic-flag'],['В среднем в неделю',rub(per),'с первого пополнения','ic-chart'],['В этом месяце',rub(mth),`${S.savings.filter(s=>s.d.slice(0,7)==t.slice(0,7)).length} пополнений`,'ic-cal']])+demoLine()+
  `<div class="grid">
  <section class="card"><div class="ch"><h2>До камеры</h2></div><div class="gauge">${gauge(p)}<div class="gv"><b>${(p*100).toFixed(1).replace('.',',')}%</b><span>накоплено</span></div></div>
@@ -562,7 +606,7 @@ function vMoney(){const t=today(),st=S.settings,tot=total(),goal=st.camera,p=Mat
   ${fc<goal?`<p class="note">При нынешнем темпе к финишу не хватит ${rub(goal-fc)}.</p>`:'<p class="note">При нынешнем темпе камера будет твоей к финишу lock-in.</p>'}</section>
  <section class="card"><h2>Пополнить</h2><form data-form="adds"><div class="row"><input type="number" name="a" min="1" placeholder="Сумма, ₽" required><select name="src">${SRC.map(s=>`<option>${s}</option>`).join('')}</select></div><div class="row" style="margin-top:8px"><input type="date" name="d" value="${t}" required><button class="btn">Добавить</button></div></form>
   <div class="lbl">Как растёт</div><div class="fig" data-ch="savings" style="min-height:190px"></div></section>
- <section class="card"><h2>История</h2>${S.savings.length?`<ul class="list">${S.savings.slice().sort((a,b)=>a.d<b.d?1:-1).map(s=>`<li><span class="grow">${rub(s.a)}<small>${fmtD(s.d)} · ${esc(s.src)}</small></span><button class="x" data-a="dels" data-v="${s.id}" aria-label="Удалить">×</button></li>`).join('')}</ul>`:hog('Пока пусто. Первое пополнение — уже шаг к камере.')}</section></div>`}
+ <section class="card"><h2>История</h2>${S.savings.length?`<ul class="list">${S.savings.slice().sort((a,b)=>a.d<b.d?1:-1).map(s=>`<li><span class="grow">${rub(s.a)}<small>${fmtD(s.d)} · ${esc(s.src)}</small></span><button class="x" data-a="dels" data-v="${s.id}" aria-label="Удалить">×</button></li>`).join('')}</ul>`:hog('Пока пусто. Первое пополнение – уже шаг к камере.')}</section></div>`}
 
 /* ================== прогресс ================== */
 function vProgress(){const t=today(),st=S.settings,off=(P(st.lockStart).getDay()+6)%7,HN=Math.max(1,S.habits.length);let cells='',act=0;
@@ -572,9 +616,9 @@ function vProgress(){const t=today(),st=S.settings,off=(P(st.lockStart).getDay()
   cells+=`<i class="${fut?'f':''}${cpd.includes(d)?' cp':''}${d==t?' td':''}" style="${fut?'':lv(n)}" data-tip="${fmtD(d)} · день ${i+1}${fut?'':' · привычек '+n}"></i>`}
  let fm=0;for(const k in S.days)if(k>=st.lockStart)fm+=(S.days[k].focus?.study||0)+(S.days[k].focus?.bella||0);
  const next=CPS.map(([n,x])=>({n,x,d:add(st.lockStart,n-1)})).find(c=>c.d>=t),dph=PH.filter(p=>p.kind=='day').slice().reverse();
- return head('Прогресс',`Lock in 180 · ${fmtD(st.lockStart)} → ${fmtD(lockEnd())}. Пропуск — это данные, а не приговор.`,'il-books','','progress')+
- stats([['Дней пройдено',Math.max(0,Math.min(180,lockDay(t))),'из 180','ic-flag'],['Дней с отметками',act,'привычки или итог дня','ic-check'],['В фокусе с начала',hm(fm),'учёба и проект','ic-clock'],['Следующая точка',next?fmtD(next.d):'—',next?'день '+next.n:'финиш','ic-cal']])+demoLine()+
- `<div class="grid"><section class="card span2"><h2>180 дней</h2><p class="hint">Чем темнее клетка, тем больше привычек отмечено. Оранжевая рамка — контрольные точки.</p>
+ return head('Прогресс',`Lock in 180 · ${fmtD(st.lockStart)} → ${fmtD(lockEnd())}. Пропуск – это данные, а не приговор.`,'il-books','','progress')+
+ stats([['Дней пройдено',Math.max(0,Math.min(180,lockDay(t))),'из 180','ic-flag'],['Дней с отметками',act,'привычки или итог дня','ic-check'],['В фокусе с начала',hm(fm),'учёба и проект','ic-clock'],['Следующая точка',next?fmtD(next.d):'–',next?'день '+next.n:'финиш','ic-cal']])+demoLine()+
+ `<div class="grid"><section class="card span2"><h2>180 дней</h2><p class="hint">Чем темнее клетка, тем больше привычек отмечено. Оранжевая рамка – контрольные точки.</p>
   <div class="cal">${cells}</div><div class="leg">меньше ${[0,.34,.67,1].map(n=>`<i style="background:${n?`color-mix(in oklab,var(--acc) ${Math.round(18+n*82)}%,var(--soft))`:'var(--line)'}"></i>`).join('')} больше</div></section>
  <section class="card"><h2>Часы фокуса по неделям</h2><div class="key"><span><i style="background:var(--c1)"></i>Учёба</span><span><i style="background:var(--c2)"></i>Проект с Беллой</span></div><div class="fig" data-ch="focus"></div></section>
  <section class="card"><h2>Энергия за 30 дней</h2><div class="fig" data-ch="energy"></div></section>
@@ -582,7 +626,7 @@ function vProgress(){const t=today(),st=S.settings,off=(P(st.lockStart).getDay()
  <section class="card span2"><h2>Моменты</h2><p class="hint">Фото дня из «Итога дня».</p>
   ${dph.length?`<div class="gal">${dph.map(p=>`<figure><img src="${p.url}" data-full="${p.url}" data-cap="${esc(capOf(p))}" alt="Фото ${fmtD(p.d)}"><figcaption>${esc(capOf(p))}</figcaption></figure>`).join('')}</div>`:hog('Пока нет фото дня. Добавь первое на главной в «Итоге дня».')}</section>
  <section class="card span2"><h2>Контрольные точки</h2><p class="hint">Вопросы из шаблона рефлексии открываются в свой день.</p>
-  ${CPS.map(([n,x])=>{const d=add(st.lockStart,n-1),R=S.refl[d]||{},open=d<=t;return `<details${open&&!R.q0?' open':''}><summary>День ${n} · ${fmtD(d)} — ${x}${open?'':' · откроется '+fmtD(d)}</summary>${open?`<form data-form="refl" data-v="${d}" class="refl">${QS.map((q,i)=>`<div class="lbl">${q}</div><textarea name="q${i}">${esc(R['q'+i])}</textarea>`).join('')}<button class="btn">Сохранить</button></form>`:''}</details>`}).join('')}
+  ${CPS.map(([n,x])=>{const d=add(st.lockStart,n-1),R=S.refl[d]||{},open=d<=t;return `<details${open&&!R.q0?' open':''}><summary>День ${n} · ${fmtD(d)} – ${x}${open?'':' · откроется '+fmtD(d)}</summary>${open?`<form data-form="refl" data-v="${d}" class="refl">${QS.map((q,i)=>`<div class="lbl">${q}</div><textarea name="q${i}">${esc(R['q'+i])}</textarea>`).join('')}<button class="btn">Сохранить</button></form>`:''}</details>`}).join('')}
  </section></div>`}
 
 /* ================== настройки ================== */
@@ -594,23 +638,24 @@ function vSettings(){const st=S.settings;
   <div class="lbl">Старт lock-in (финиш считается сам: ${fmtD(lockEnd())})</div><input type="date" name="lockStart" value="${st.lockStart}">
   <div class="lbl">Сессия: начало и конец</div><div class="row"><input type="date" name="sessStart" value="${st.sessStart}"><input type="date" name="sessEnd" value="${st.sessEnd}"></div>
   <div class="lbl">Учёба в неделю, ч · проект с Беллой, ч · в сессию, ч</div><div class="row"><input type="number" name="studyGoal" value="${st.studyGoal}"><input type="number" name="bellaGoal" value="${st.bellaGoal}"><input type="number" name="bellaSess" value="${st.bellaSess}"></div>
+  <div class="lbl">Камера</div><input type="text" name="camName" value="${esc(st.camName||'DJI Osmo Pocket 4 Creator Combo')}">
   <div class="lbl">Цель копилки, ₽</div><input type="number" name="camera" value="${st.camera}">
   <button class="btn" style="margin-top:14px">Сохранить</button></form></section>
  <section class="card"><h2>Привычки на главной</h2><p class="hint">Оставь только то, что не ведёшь в другом приложении.</p>
   <ul class="list">${S.habits.map(h=>`<li><span class="grow">${esc(h.t)}<small>${h.k=='care'?'уход':'рост'}</small></span><button class="x" data-a="delhab" data-v="${h.id}" aria-label="Удалить">×</button></li>`).join('')||'<li>Пусто</li>'}</ul>
   <form data-form="addhab" class="row" style="margin-top:10px"><input type="text" name="t" placeholder="Новая привычка" required><select name="k"><option value="grow">рост</option><option value="care">уход</option></select><button class="btn">Добавить</button></form></section>
  <section class="card"><h2>Свои картинки</h2><p class="hint">Талисманы появляются в пустых карточках и в закрытом итоге дня, каждый день разные. Картинку в шапке любой страницы можно поменять кнопкой на кружке.</p>
-  <div class="lbl">Талисманы</div>${PH.some(p=>p.kind=='mascot')?`<div class="thumbs">${PH.filter(p=>p.kind=='mascot').map(p=>`<div class="th"><img src="${p.url}" data-full="${p.url}" alt="" style="object-fit:contain;background:#fff"><button class="x" data-a="delph" data-v="${p.id}" aria-label="Удалить">×</button></div>`).join('')}</div>`:'<p class="hint">Пока стоит ёжик.</p>'}
+  <div class="lbl">Значок lock in</div><div class="row">${PH.some(p=>p.kind=='pic-logo')?'<span class="hint" style="margin:0">Свой значок стоит в меню.</span>':'<span class="hint" style="margin:0">Сейчас синий замочек.</span>'}${upBtn('pic-logo','Поставить свой значок','btn ghost')}</div><div class="lbl">Талисманы</div>${PH.some(p=>p.kind=='mascot')?`<div class="thumbs">${PH.filter(p=>p.kind=='mascot').map(p=>`<div class="th"><img src="${p.url}" data-full="${p.url}" alt="" style="object-fit:contain;background:#fff"><button class="x" data-a="delph" data-v="${p.id}" aria-label="Удалить">×</button></div>`).join('')}</div>`:'<p class="hint">Пока стоит ёжик.</p>'}
   <div style="margin-top:8px">${upBtn('mascot','Добавить талисман','btn ghost')}</div>
-  ${PH.some(p=>p.kind.startsWith('pic-'))?`<div class="lbl">Картинки в шапках</div><ul class="list">${PH.filter(p=>p.kind.startsWith('pic-')).map(p=>`<li><img src="${p.url}" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><span class="grow">${{'pic-home':'Главная','pic-goals':'Цели','pic-body':'Тело','pic-money':'Копилка','pic-progress':'Прогресс','pic-settings':'Настройки'}[p.kind]||p.kind}<small>вернуть рисунок — удалить</small></span><button class="x" data-a="delph" data-v="${p.id}" aria-label="Удалить">×</button></li>`).join('')}</ul>`:''}</section>
+  ${PH.some(p=>p.kind.startsWith('pic-'))?`<div class="lbl">Картинки в шапках</div><ul class="list">${PH.filter(p=>p.kind.startsWith('pic-')).map(p=>`<li><img src="${p.url}" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><span class="grow">${{'pic-home':'Главная','pic-goals':'Цели','pic-body':'Тело','pic-money':'Копилка','pic-progress':'Прогресс','pic-settings':'Настройки','pic-logo':'Значок lock in'}[p.kind]||p.kind}<small>вернуть рисунок – удалить</small></span><button class="x" data-a="delph" data-v="${p.id}" aria-label="Удалить">×</button></li>`).join('')}</ul>`:''}</section>
  <section class="card"><h2>Упражнения</h2><p class="hint">Список для быстрой записи тренировок.</p>
   <ul class="list">${S.exlist.map((e,i)=>`<li><span class="grow">${esc(e.n)}<small>${e.u?'на время':e.w?'с весом':'без веса'}</small></span><button class="x" data-a="delex" data-v="${i}" aria-label="Удалить">×</button></li>`).join('')}</ul></section>
- <section class="card"><h2>Резервная копия</h2><p class="hint">Раз в неделю сохраняй копию записей. Фото в копию не входят: они хранятся отдельно.</p>
-  <div class="row"><button class="btn" data-a="export">Скачать копию</button><button class="btn ghost" data-a="copyjson">Скопировать как текст</button></div>
+ <section class="card"><h2>Резервная копия</h2><p class="hint">Всё хранится на этом устройстве. Раз в неделю сохраняй копию: если телефон потеряется или сменится, из неё всё вернётся. ${S.lastBackup?'Последняя копия: '+fmtD(S.lastBackup)+'.':'Копий ещё не было.'}</p>
+  <div class="row"><button class="btn" data-a="export">Скачать копию с фото</button><button class="btn ghost" data-a="copyjson">Скопировать без фото</button></div>
   <div class="lbl">Восстановить из копии</div><input type="file" id="impf" accept=".json,application/json"><textarea id="impt" placeholder="…или вставь текст копии сюда" style="margin-top:8px"></textarea>
   <button class="btn ghost" data-a="import" style="margin-top:8px">Восстановить</button></section>
- <section class="card"><h2>Облако</h2>${CLOUD?`<p class="hint">Вход: ${esc(USER?.email||'')}. Записи и фото синхронизируются между устройствами.</p><div class="row"><button class="btn ghost" data-a="syncnow">Синхронизировать сейчас</button><button class="btn ghost" data-a="logout">Выйти</button></div>`:`<p class="hint">Сейчас записи хранятся только на этом устройстве.</p><button class="btn" data-a="cloudon">Подключить облако</button>`}
-  <p class="hint" style="margin-top:22px">Полный сброс сотрёт все записи и вернёт кабинет к началу.</p><button class="btn ghost" data-a="reset">Полный сброс</button></section></div>`}
+ <section class="card"><h2>Сброс</h2>
+  <p class="hint">Полный сброс сотрёт все записи и вернёт кабинет к началу.</p><button class="btn ghost" data-a="reset">Полный сброс</button></section></div>`}
 
 /* ================== графики ================== */
 const tip=document.getElementById('tip');
@@ -648,7 +693,7 @@ document.addEventListener('pointermove',e=>{const m=e.target.closest?.('[data-ti
 const VIEWS={home:vHome,goals:vGoals,body:vBody,money:vMoney,progress:vProgress,settings:vSettings};
 const view=()=>VIEWS[location.hash.slice(1)]?location.hash.slice(1):'home';
 function render(){MI=0;const v=view(),sy=scrollY;document.getElementById('view').innerHTML=VIEWS[v]();
- document.getElementById('ava').textContent=(S.settings.name||'?').trim()[0].toUpperCase();
+ {const lg=PH.filter(p=>p.kind=='pic-logo').pop(),ls=document.getElementById('lslot');if(ls)ls.innerHTML=lg?`<img class="limg" src="${lg.url}" alt="">`:'<svg><use href="#logo"/></svg>'}document.getElementById('ava').textContent=(S.settings.name||'?').trim()[0].toUpperCase();
  const ld=lockDay(today());document.getElementById('who').innerHTML=`${esc(S.settings.name)}<small>${ld>0&&ld<=180?'день '+ld+' из 180':'lock in'}</small>`;if(!document.getElementById('sync')){const sy=document.createElement('span');sy.id='sync';document.querySelector('.me').appendChild(sy)}if(!CLOUD)setSync('','на этом устройстве');
  document.querySelectorAll('[data-n]').forEach(a=>a.dataset.n==v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  document.querySelectorAll('.fig[data-ch]').forEach(el=>{el._draw=()=>CH[el.dataset.ch](el);ro.observe(el);el._draw()});tick();scrollTo(0,sy)}
@@ -661,7 +706,7 @@ function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)ret
  const cols=['#2F6FED','#64A2FF','#D2701C','#FFC85C','#111318'],ps=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,r:Math.random()*6+3,c:cols[Math.floor(Math.random()*5)],a:Math.random()*6}));let f=0;
  (function step(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.38;p.a+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++f<110)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)})()}
 const callText=()=>{const t=today(),D=dayR(t),w=(D.wins||[]).filter(Boolean);return `Мой день, ${fmtD(t)}: ${D.word||'…'}.${w.length?' Получилось: '+w.join('; ')+'.':''} Фокус ${hm((D.focus?.study||0)+(D.focus?.bella||0))}.`};
-async function copy(txt,ok){try{await navigator.clipboard.writeText(txt);say(ok)}catch(e){const ta=document.getElementById('impt');if(ta){ta.value=txt;ta.select();say('Текст в поле ниже — скопируй вручную')}else say(txt.slice(0,120))}}
+async function copy(txt,ok){try{await navigator.clipboard.writeText(txt);say(ok)}catch(e){const ta=document.getElementById('impt');if(ta){ta.value=txt;ta.select();say('Текст в поле ниже – скопируй вручную')}else say(txt.slice(0,120))}}
 const del=(arr,id)=>S[arr]=S[arr].filter(x=>x.id!==id);
 const lb=document.getElementById('lb');
 const newEx=n=>{const d=S.exlist.find(e=>e.n==n)||{n,w:1},L=lastOf(n);return{n,w:d.w?1:0,u:d.u,sets:L?L.e.sets.map(s=>({...s})):[{r:d.u?30:10,kg:d.w?5:0}]}};
@@ -673,7 +718,7 @@ const ACT={
  tplus:()=>{const D=day(today()),c=S.timer.cat;D.focus[c]=(D.focus[c]||0)+15;say('+15 минут')},
  wdate:()=>{const w=wk(today());S.weeks[w]=S.weeks[w]||{};S.weeks[w].date=!S.weeks[w].date},
  close:()=>{day(today()).closed=true;confetti()},reopen:()=>{day(today()).closed=false},
- copy:()=>{copy(callText(),'Скопировано — можно вставить в чат');return 1},
+ copy:()=>{copy(callText(),'Скопировано – можно вставить в чат');return 1},
  wnew:()=>{S.draft={d:today(),ex:[]}},
  wrep:()=>{const w=S.workouts.filter(w=>w.ex).sort((a,b)=>a.d<b.d?1:-1)[0];S.draft={d:today(),ex:w?JSON.parse(JSON.stringify(w.ex)):[]}},
  wadd:v=>{const D=S.draft,i=D.ex.findIndex(e=>e.n==v);if(i>=0)D.ex.splice(i,1);else D.ex.push(newEx(v))},
@@ -693,10 +738,14 @@ const ACT={
  cloudon:()=>{try{localStorage.removeItem('lockin-cfg')}catch(e){}boot();return 1},
  lbclose:()=>{lb.classList.remove('on');return 1},
  newcycle:()=>{S.cycle={n:S.cycle.n+1,start:today(),target:S.cycle.target,gift:''};say('Новый цикл начат')},
- export:()=>{const txt=JSON.stringify(S,null,1);try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=`lock-in-${today()}.json`;document.body.appendChild(a);a.click();a.remove();say('Копия сохранена в загрузки')}catch(e){say('Не вышло — скопируй как текст')}return 1},
- copyjson:()=>{copy(JSON.stringify(S),'Копия в буфере обмена');return 1},
+ export:()=>{(async()=>{say('Готовлю копию…');let ph=[];try{if(DB){const all=await tx('readonly',s=>s.getAll());ph=await Promise.all(all.map(r=>new Promise(res=>{const fr=new FileReader();fr.onload=()=>res({id:r.id,d:r.d,kind:r.kind,data:fr.result});fr.onerror=()=>res(null);fr.readAsDataURL(r.blob)})));ph=ph.filter(Boolean)}}catch(e){}
+  S.lastBackup=today();save();const txt=JSON.stringify({...S,photosData:ph});try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=`lock-in-${today()}.json`;document.body.appendChild(a);a.click();a.remove();say('Копия сохранена в загрузки');render()}catch(e){say('Не вышло – скопируй как текст')}})();return 1},
+ copyjson:()=>{S.lastBackup=today();save();copy(JSON.stringify(S),'Копия в буфере обмена');return 1},
  import:()=>{const f=document.getElementById('impf').files[0],ta=document.getElementById('impt').value.trim();
-  const apply=txt=>{try{const o=JSON.parse(txt);if(!o||!o.days||!o.settings)throw 0;const fr=fresh();o.habits=o.habits||fr.habits;o.exlist=o.exlist||fr.exlist;o.ui=o.ui||{pk:'body'};S=o;save();render();say('Данные восстановлены')}catch(e){say('Это не похоже на копию кабинета')}};
+  const apply=async txt=>{let o;try{o=JSON.parse(txt);if(!o||!o.days||!o.settings)throw 0}catch(e){return say('Это не похоже на копию кабинета')}
+   const pd=o.photosData||[];delete o.photosData;S=norm(o);save();
+   if(pd.length&&DB){for(const r of pd){try{const blob=await (await fetch(r.data)).blob();await tx('readwrite',s=>s.put({id:r.id,d:r.d,kind:r.kind,blob}))}catch(e){}}await loadPH()}
+   render();say('Данные восстановлены'+(pd.length?', фото: '+pd.length:''))};
   if(f){f.text().then(apply)}else if(ta)apply(ta);else say('Выбери файл или вставь текст');return 1},
  cleardemo:(v,b)=>{if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Точно стереть? Нажми ещё раз';return 1}
   const n=fresh();n.settings={...S.settings,demo:false};n.tasks=S.tasks;n.later=S.later;n.habits=S.habits;n.exlist=S.exlist;n.workouts=S.workouts;n.cycle=S.cycle;S=n;say('Чистый лист. Удачи!')},
@@ -722,7 +771,7 @@ document.addEventListener('submit',e=>{const fm=e.target,k=fm.dataset.form;if(!k
  if(k=='adds')S.savings.push({id:uid(),d:o.d||t,src:o.src,a:+o.a});
  if(k=='addf')S.ferritin.push({id:uid(),d:o.d||t,v:+o.v});
  if(k=='refl'){S.refl[fm.dataset.v]=o;say('Рефлексия сохранена')}
- if(k=='settings'){const st=S.settings;st.name=o.name.trim()||st.name;st.mission=o.mission.trim();st.lockStart=o.lockStart||st.lockStart;st.sessStart=o.sessStart;st.sessEnd=o.sessEnd;['studyGoal','bellaGoal','bellaSess','camera'].forEach(n=>st[n]=+o[n]||st[n]);say('Сохранено')}
+ if(k=='settings'){const st=S.settings;st.name=o.name.trim()||st.name;st.mission=o.mission.trim();st.lockStart=o.lockStart||st.lockStart;st.sessStart=o.sessStart;st.sessEnd=o.sessEnd;['studyGoal','bellaGoal','bellaSess','camera'].forEach(n=>st[n]=+o[n]||st[n]);st.camName=(o.camName||'').trim()||st.camName;say('Сохранено')}
  save();render()});
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 render();boot();
