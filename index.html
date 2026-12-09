@@ -267,6 +267,25 @@ textarea{min-height:90px;resize:vertical}
 .key{display:flex;gap:14px;font-size:13px;color:var(--mute);margin-bottom:6px}
 .key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .refl textarea{min-height:60px;margin-bottom:8px}
+.kps{display:grid;gap:14px;position:relative;margin-top:6px}
+.kps::before{content:"";position:absolute;left:39px;top:36px;bottom:36px;width:2px;border-radius:2px;background:linear-gradient(var(--acc),light-dark(rgba(47,111,237,.08),rgba(91,141,239,.1)));opacity:.35}
+.kp{position:relative;border-radius:24px;background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.04));border:var(--glass);padding:14px 18px 14px 16px;transition:background .2s}
+.kp.open{background:var(--g1);box-shadow:0 10px 30px rgba(47,111,237,.12)}.kp.done{background:var(--g4)}
+.kp summary{display:flex;align-items:center;gap:16px;list-style:none;cursor:pointer}.kp summary::-webkit-details-marker{display:none}
+.kpn{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-content:center;text-align:center;line-height:1.05;background:light-dark(#fff,#232A3B);border:var(--glass);box-shadow:var(--shadow);position:relative;z-index:1}
+.kpn b{font-size:17px;font-weight:600}.kpn small{font-size:10px;color:var(--mute)}
+.kp.open .kpn{background:var(--grad);color:#fff;border-color:transparent}.kp.open .kpn small{color:rgba(255,255,255,.85)}
+.kp.done .kpn{background:var(--org);color:#fff;border-color:transparent}.kp.done .kpn small{color:rgba(255,255,255,.85)}
+.kpt{flex:1;display:grid;gap:2px}.kpt b{font-weight:500;font-size:16px}.kpt small{color:var(--mute);font-size:13px}
+.kpst{flex:none;font-size:12px;font-weight:500;padding:5px 12px;border-radius:999px;background:var(--soft);border:var(--glass);white-space:nowrap}
+.kp.open .kpst{background:var(--acc);color:#fff;border-color:transparent}.kp.done .kpst{background:light-dark(rgba(26,156,134,.14),rgba(52,168,147,.2));color:var(--org)}
+.kpsoon{margin:12px 0 2px 64px;font-size:14px;color:var(--mute)}
+.kp .refl{margin:10px 0 4px 64px}
+.rq{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px 12px;align-items:start;margin-top:16px;padding:14px;border-radius:18px;background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.05));border:var(--glass)}
+.rqn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;background:var(--bsoft);color:var(--acc)}
+.rqt{font-weight:500;font-size:15px;align-self:center}.rq textarea{grid-column:2;min-height:70px;margin:0}
+@media(max-width:600px){.kp .refl,.kpsoon{margin-left:0}.kpst{display:none}.kps::before{left:39px}}
+
 details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}
 .emp{display:flex;gap:14px;align-items:center;color:var(--mute);font-size:14px;padding:6px 0}.emp svg{width:76px;height:76px;flex:none}
 .cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
@@ -491,7 +510,7 @@ function vHome(){const t=today(),D=day(t),st=S.settings,h=new Date().getHours(),
   ${S.habits.some(x=>x.k=='care')?`<div class="lbl">Уход</div><div class="pills">${S.habits.filter(x=>x.k=='care').map(g=>`<button class="pill k" data-a="hab" data-v="${g.id}" aria-pressed="${!!D.grow[g.id]}">${esc(g.t)}</button>`).join('')}</div>`:''}
  </section>
  <section class="card"><h2>Неделя</h2>
-  ${meter(sm?'Учёба · подготовка к экзаменам':'Учёба',wst/60,st.studyGoal,`${hm(wst)} из ${st.studyGoal} ч`)}
+  ${meter(sm?'Учёба, подготовка к экзаменам':'Учёба',wst/60,st.studyGoal,`${hm(wst)} из ${st.studyGoal} ч`)}
   ${meter('Проект с Беллой',wbe/60,bg,`${hm(wbe)} из ${bg} ч`,'o')}
   ${meter('Силовые',wcount,3,t<S.cycle.start?`цикл с ${fmtD(S.cycle.start)}`:`${wcount} из 2–3`)}
   <div class="row" style="margin-top:14px"><button class="pill k" data-a="wdate" aria-pressed="${!!W.date}">Свидание с собой</button></div>
@@ -505,7 +524,7 @@ function vHome(){const t=today(),D=day(t),st=S.settings,h=new Date().getHours(),
   <p class="hint" style="margin:12px 0 0">Сегодня: учёба ${hm(D.focus.study)}, проект ${hm(D.focus.bella)}</p>
  </section>
  <section class="card"><h2>Итог дня</h2>
-  ${D.closed?`<div class="closed">${masc()}<div>День закрыт: «${esc(D.word||'без слова')}»${D.wins.filter(Boolean).length?'<br><small>'+D.wins.filter(Boolean).map(esc).join(' · ')+'</small>':''}</div></div>
+  ${D.closed?`<div class="closed">${masc()}<div>День закрыт: «${esc(D.word||'без слова')}»${D.wins.filter(Boolean).length?'<br><small>'+D.wins.filter(Boolean).map(esc).join(', ')+'</small>':''}</div></div>
   <div class="row" style="margin-top:12px"><button class="btn" data-a="copy">Скопировать для созвона</button><button class="btn ghost" data-a="reopen">Открыть заново</button></div>`:
   `<p class="hint">Одно слово и то, что получилось. Это и дневник, и рассказ для вечернего созвона.</p>
   <input type="text" data-f="word" value="${esc(D.word)}" placeholder="День одним словом">
@@ -527,7 +546,7 @@ function vGoals(){const t=today(),open=S.tasks.filter(x=>!x.done).length,left=dd
  <div class="grid">${GOALS.filter(g=>g.main).map(card).join('')}</div><div class="grid" style="margin-top:16px">${GOALS.filter(g=>!g.main).map(card).join('')}</div>
  <div class="grid" style="margin-top:16px">
  <section class="card"><h2>Разовые задачи</h2><p class="hint">Записи к врачам, сессия, всё, что делается один раз.</p>
-  <ul class="list">${S.tasks.slice().sort((a,b)=>(a.done-b.done)||((a.d||'9')>(b.d||'9')?1:-1)).map(x=>`<li class="${x.done?'done':''}"><button class="ck" data-a="task" data-v="${x.id}" aria-pressed="${x.done}" aria-label="Готово"></button><span class="grow">${esc(x.t)}<small>${DIRN[x.g]||''}${x.d?' · до '+fmtD(x.d):''}${x.d&&!x.done&&x.d<t?' · просрочено':''}</small></span><button class="x" data-a="deltask" data-v="${x.id}" aria-label="Удалить">×</button></li>`).join('')||'<li>Пока пусто</li>'}</ul>
+  <ul class="list">${S.tasks.slice().sort((a,b)=>(a.done-b.done)||((a.d||'9')>(b.d||'9')?1:-1)).map(x=>`<li class="${x.done?'done':''}"><button class="ck" data-a="task" data-v="${x.id}" aria-pressed="${x.done}" aria-label="Готово"></button><span class="grow">${esc(x.t)}<small>${DIRN[x.g]||''}${x.d?', до '+fmtD(x.d):''}${x.d&&!x.done&&x.d<t?', просрочено':''}</small></span><button class="x" data-a="deltask" data-v="${x.id}" aria-label="Удалить">×</button></li>`).join('')||'<li>Пока пусто</li>'}</ul>
   <form data-form="addtask" style="margin-top:12px"><input type="text" name="t" placeholder="Новая задача" required><div class="row" style="margin-top:8px"><input type="date" name="d"><select name="g">${Object.entries(DIRN).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><button class="btn">Добавить</button></div></form>
  </section>
  <section class="card"><h2>Потом</h2><p class="hint">Новые идеи ждут здесь до следующего сезона, а не лезут в план.</p>
@@ -537,11 +556,11 @@ function vGoals(){const t=today(),open=S.tasks.filter(x=>!x.done).length,left=dd
 
 /* ================== тело ================== */
 const setsTxt=e=>{const s=e.sets||[];if(!s.length)return'';const u=e.u||'повт',same=s.every(x=>x.r==s[0].r&&x.kg==s[0].kg);
- return same?`${s.length}×${s[0].r}${e.u?' '+u:''}${e.w&&s[0].kg?' · '+num(s[0].kg)+' кг':''}`:s.map(x=>`${x.r}${e.w&&x.kg?'×'+num(x.kg):''}`).join(', ')+(e.w?' кг':'')};
+ return same?`${s.length}×${s[0].r}${e.u?' '+u:''}${e.w&&s[0].kg?', '+num(s[0].kg)+' кг':''}`:s.map(x=>`${x.r}${e.w&&x.kg?'×'+num(x.kg):''}`).join(', ')+(e.w?' кг':'')};
 const lastOf=n=>{const w=S.workouts.filter(w=>w.ex&&w.ex.some(e=>e.n==n)).sort((a,b)=>a.d<b.d?1:-1)[0];return w?{d:w.d,e:w.ex.find(e=>e.n==n)}:null};
 const stepper=(i,j,f,v,unit)=>`<div class="stp"><button type="button" data-a="wst" data-v="${i}.${j}.${f}.-1" aria-label="Меньше">−</button><input type="number" inputmode="decimal" step="${f=='kg'?'0.5':'1'}" value="${v}" data-ws="${i}.${j}.${f}" aria-label="${unit}"><span>${unit}</span><button type="button" data-a="wst" data-v="${i}.${j}.${f}.1" aria-label="Больше">+</button></div>`;
 function workoutCard(){const t=today(),Dr=S.draft;
- const hist=S.workouts.slice().sort((a,b)=>a.d<b.d?1:-1).slice(0,6).map(w=>`<li><span class="grow">${fmtD(w.d)}<small>${w.ex?w.ex.map(e=>`${esc(e.n)}: ${setsTxt(e)}`).join(' · '):esc(w.x)}</small></span><button class="x" data-a="delw" data-v="${w.id}" aria-label="Удалить">×</button></li>`).join('');
+ const hist=S.workouts.slice().sort((a,b)=>a.d<b.d?1:-1).slice(0,6).map(w=>`<li><span class="grow">${fmtD(w.d)}<small>${w.ex?w.ex.map(e=>`${esc(e.n)}: ${setsTxt(e)}`).join('; '):esc(w.x)}</small></span><button class="x" data-a="delw" data-v="${w.id}" aria-label="Удалить">×</button></li>`).join('');
  if(!Dr)return `<section class="card span2"><div class="ch"><div><h2>Тренировка</h2><p class="hint">Выбираешь дату и упражнения, потом плюс-минус: подходы, повторы, вес. Прошлые цифры подставятся сами.</p></div></div>
   <div class="row"><button class="btn" data-a="wnew">Начать запись тренировки</button>${S.workouts.some(w=>w.ex)?'<button class="btn ghost" data-a="wrep">Повторить прошлую</button>':''}</div>
   ${hist?`<div class="lbl">Последние тренировки</div><ul class="list">${hist}</ul>`:`<div style="margin-top:12px">${hog(today()<S.cycle.start?'Тренировок пока нет. Цикл начнётся '+fmtD(S.cycle.start)+'.':'Тренировок пока нет. Цикл идёт с '+fmtD(S.cycle.start)+' – занеси уже сделанные, дату можно выбрать.')}</div>`}</section>`;
@@ -551,7 +570,7 @@ function workoutCard(){const t=today(),Dr=S.draft;
   <form data-form="addex" class="row" style="margin-top:8px"><input type="text" name="n" placeholder="Своё упражнение" required><select name="w" style="flex:0 1 150px"><option value="1">с весом</option><option value="0">без веса</option><option value="s">на время</option></select><button class="btn ghost">Добавить</button></form>
   ${Dr.ex.map((e,i)=>{const L=lastOf(e.n);return `<div class="ex"><div class="eh">${esc(e.n)}<button class="x" data-a="wdelex" data-v="${i}" aria-label="Убрать упражнение">×</button></div>
    <div class="last">${L?`В прошлый раз (${fmtD(L.d)}): ${setsTxt(L.e)}`:'Первый раз – запиши стартовые цифры'}</div>
-   ${e.sets.map((s,j)=>`<div class="set"><span class="n">Подход ${j+1}<i> · ${e.u||'повт'}${e.w?' / кг':''}</i></span>${stepper(i,j,'r',s.r,e.u||'повт')}${e.w?stepper(i,j,'kg',s.kg,'кг'):''}<button class="x" data-a="wdelset" data-v="${i}.${j}" aria-label="Убрать подход">×</button></div>`).join('')}
+   ${e.sets.map((s,j)=>`<div class="set"><span class="n">Подход ${j+1}<i>, ${e.u||'повт'}${e.w?' / кг':''}</i></span>${stepper(i,j,'r',s.r,e.u||'повт')}${e.w?stepper(i,j,'kg',s.kg,'кг'):''}<button class="x" data-a="wdelset" data-v="${i}.${j}" aria-label="Убрать подход">×</button></div>`).join('')}
    <button class="btn ghost" data-a="waddset" data-v="${i}" style="margin-top:8px;min-height:40px">+ подход</button></div>`}).join('')}
   <div class="row" style="margin-top:14px"><button class="btn" data-a="wsave" ${Dr.ex.length?'':'disabled'}>Сохранить тренировку</button><button class="btn ghost" data-a="wcancel">Отмена</button></div></section>`}
 function measCmp(){const B=S.body.slice().sort((a,b)=>a.d<b.d?-1:1),M=[['w','Вес','кг'],['wa','Талия','см'],['hi','Бёдра','см'],['ch','Грудь','см']].map(([k,n,u])=>{const v=B.filter(b=>b[k]!=null&&b[k]!=='');if(!v.length)return'';const a=v[0][k],z=v[v.length-1][k],df=Math.round((z-a)*10)/10;return `<div>${n}<b>${num(z)} ${u}</b>${v.length>1?`<span class="dl ${df<=0?'u':'d'}" style="margin:0">${df>0?'+':''}${num(df)}</span>`:''}</div>`}).join('');return M?`<div class="mini m4">${M}</div>`:''}
@@ -570,10 +589,10 @@ function vBody(){const t=today(),c=S.cycle,cw=S.workouts.filter(w=>w.d>=c.start)
  </section>
  <section class="card"><h2>Фото прогресса</h2><p class="hint">Раз в месяц. Слева первое фото, справа последнее.</p>
   <div class="pills">${PK.map(([k,n])=>`<button class="pill k sm" data-a="pk" data-v="${k}" aria-pressed="${pk==k}">${n}</button>`).join('')}</div>
-  ${pl.length>=2?`<div class="cmp"><figure><img class="ph" src="${first.url}" data-full="${first.url}" data-cap="${esc(capOf(first))}" alt="Было"><figcaption>Было · ${esc(capOf(first))}</figcaption></figure><figure><img class="ph" src="${last.url}" data-full="${last.url}" data-cap="${esc(capOf(last))}" alt="Сейчас"><figcaption>Сейчас · ${esc(capOf(last))}</figcaption></figure></div>`:
+  ${pl.length>=2?`<div class="cmp"><figure><img class="ph" src="${first.url}" data-full="${first.url}" data-cap="${esc(capOf(first))}" alt="Было"><figcaption>Было: ${esc(capOf(first))}</figcaption></figure><figure><img class="ph" src="${last.url}" data-full="${last.url}" data-cap="${esc(capOf(last))}" alt="Сейчас"><figcaption>Сейчас: ${esc(capOf(last))}</figcaption></figure></div>`:
    pl.length==1?`<div class="cmp"><figure><img class="ph" src="${first.url}" data-full="${first.url}" data-cap="${esc(capOf(first))}" alt="Первое фото"><figcaption>${esc(capOf(first))}</figcaption></figure><div class="emp" style="flex-direction:column;justify-content:center;text-align:center"><svg><use href="#il-photo"/></svg><span>Через месяц добавь второе – появится сравнение</span></div></div>`:
    `<div style="margin:12px 0">${hog('Пока нет фото. Добавь первое – через месяц будет с чем сравнить.')}</div>`}
-  ${pl.length?`<details${pl.length<=2?' open':''}><summary>Все фото · дата и подпись (${pl.length})</summary><ul class="list">${pl.slice().reverse().map(p=>phRow(p)).join('')}</ul></details>`:''}
+  ${pl.length?`<details${pl.length<=2?' open':''}><summary>Все фото: дата и подпись (${pl.length})</summary><ul class="list">${pl.slice().reverse().map(p=>phRow(p)).join('')}</ul></details>`:''}
   <div style="margin-top:10px">${upBtn(pk,'Добавить фото')}</div>
  </section>
  <section class="card"><h2>Лесенка отжиманий</h2><p class="hint">Раз в две недели проверяй максимум на своей ступени. Цель – 10–15 полных.</p>
@@ -584,7 +603,7 @@ function vBody(){const t=today(),c=S.cycle,cw=S.workouts.filter(w=>w.d>=c.start)
  <section class="card"><h2>Замеры</h2><p class="hint">Вес раз в неделю, обхваты раз в две недели. Вес – один замер из многих, не цель.</p>
   <form data-form="addb"><div class="row"><input type="date" name="d" value="${t}" required><input type="number" name="w" step="0.1" placeholder="Вес, кг"></div><div class="row" style="margin-top:8px"><input type="number" name="wa" step="0.5" placeholder="Талия, см"><input type="number" name="hi" step="0.5" placeholder="Бёдра, см"><input type="number" name="ch" step="0.5" placeholder="Грудь, см"></div><button class="btn" style="margin-top:8px">Записать</button></form>
   ${measCmp()}<div class="fig" data-ch="weight" style="margin-top:12px"></div>
-  <details><summary>Все замеры</summary><ul class="list">${S.body.slice().sort((a,b)=>a.d<b.d?1:-1).map(b=>`<li><span class="grow">${fmtD(b.d)}<small>${b.w?b.w+' кг':''}${b.wa?' · талия '+b.wa:''}${b.hi?' · бёдра '+b.hi:''}${b.ch?' · грудь '+b.ch:''}</small></span><button class="x" data-a="delb" data-v="${b.id}" aria-label="Удалить">×</button></li>`).join('')}</ul></details>
+  <details><summary>Все замеры</summary><ul class="list">${S.body.slice().sort((a,b)=>a.d<b.d?1:-1).map(b=>`<li><span class="grow">${fmtD(b.d)}<small>${b.w?b.w+' кг':''}${b.wa?', талия '+b.wa:''}${b.hi?', бёдра '+b.hi:''}${b.ch?', грудь '+b.ch:''}</small></span><button class="x" data-a="delb" data-v="${b.id}" aria-label="Удалить">×</button></li>`).join('')}</ul></details>
  </section>
  <section class="card"><h2>Ферритин</h2><p class="hint">До курса железа и после. График энергии – в «Прогрессе».</p>
   ${S.ferritin.length?`<ul class="list">${S.ferritin.map(f=>`<li><span class="grow">${fmtD(f.d)}<small>${esc(f.v)} нг/мл</small></span><button class="x" data-a="delf" data-v="${f.id}" aria-label="Удалить">×</button></li>`).join('')}</ul>`:hog('Анализов пока нет')}
@@ -606,17 +625,17 @@ function vMoney(){const t=today(),st=S.settings,tot=total(),goal=st.camera,p=Mat
   ${fc<goal?`<p class="note">При нынешнем темпе к финишу не хватит ${rub(goal-fc)}.</p>`:'<p class="note">При нынешнем темпе камера будет твоей к финишу lock-in.</p>'}</section>
  <section class="card"><h2>Пополнить</h2><form data-form="adds"><div class="row"><input type="number" name="a" min="1" placeholder="Сумма, ₽" required><select name="src">${SRC.map(s=>`<option>${s}</option>`).join('')}</select></div><div class="row" style="margin-top:8px"><input type="date" name="d" value="${t}" required><button class="btn">Добавить</button></div></form>
   <div class="lbl">Как растёт</div><div class="fig" data-ch="savings" style="min-height:190px"></div></section>
- <section class="card"><h2>История</h2>${S.savings.length?`<ul class="list">${S.savings.slice().sort((a,b)=>a.d<b.d?1:-1).map(s=>`<li><span class="grow">${rub(s.a)}<small>${fmtD(s.d)} · ${esc(s.src)}</small></span><button class="x" data-a="dels" data-v="${s.id}" aria-label="Удалить">×</button></li>`).join('')}</ul>`:hog('Пока пусто. Первое пополнение – уже шаг к камере.')}</section></div>`}
+ <section class="card"><h2>История</h2>${S.savings.length?`<ul class="list">${S.savings.slice().sort((a,b)=>a.d<b.d?1:-1).map(s=>`<li><span class="grow">${rub(s.a)}<small>${fmtD(s.d)}, ${esc(s.src)}</small></span><button class="x" data-a="dels" data-v="${s.id}" aria-label="Удалить">×</button></li>`).join('')}</ul>`:hog('Пока пусто. Первое пополнение – уже шаг к камере.')}</section></div>`}
 
 /* ================== прогресс ================== */
 function vProgress(){const t=today(),st=S.settings,off=(P(st.lockStart).getDay()+6)%7,HN=Math.max(1,S.habits.length);let cells='',act=0;
  const cpd=CPS.map(([n])=>add(st.lockStart,n-1)),lv=n=>n?`background:color-mix(in oklab,var(--acc) ${Math.round(18+Math.min(1,n/HN)*82)}%,var(--soft))`:'';
  for(let i=0;i<off;i++)cells+='<i class="e"></i>';
  for(let i=0;i<180;i++){const d=add(st.lockStart,i),n=habN(d),fut=d>t;if(!fut&&(n||dayR(d).closed))act++;
-  cells+=`<i class="${fut?'f':''}${cpd.includes(d)?' cp':''}${d==t?' td':''}" style="${fut?'':lv(n)}" data-tip="${fmtD(d)} · день ${i+1}${fut?'':' · привычек '+n}"></i>`}
+  cells+=`<i class="${fut?'f':''}${cpd.includes(d)?' cp':''}${d==t?' td':''}" style="${fut?'':lv(n)}" data-tip="${fmtD(d)}, день ${i+1}${fut?'':', привычек '+n}"></i>`}
  let fm=0;for(const k in S.days)if(k>=st.lockStart)fm+=(S.days[k].focus?.study||0)+(S.days[k].focus?.bella||0);
  const next=CPS.map(([n,x])=>({n,x,d:add(st.lockStart,n-1)})).find(c=>c.d>=t),dph=PH.filter(p=>p.kind=='day').slice().reverse();
- return head('Прогресс',`Lock in 180 · ${fmtD(st.lockStart)} → ${fmtD(lockEnd())}. Пропуск – это данные, а не приговор.`,'il-books','','progress')+
+ return head('Прогресс',`Lock in 180: ${fmtD(st.lockStart)} → ${fmtD(lockEnd())}. Пропуск – это данные, а не приговор.`,'il-books','','progress')+
  stats([['Дней пройдено',Math.max(0,Math.min(180,lockDay(t))),'из 180','ic-flag'],['Дней с отметками',act,'привычки или итог дня','ic-check'],['В фокусе с начала',hm(fm),'учёба и проект','ic-clock'],['Следующая точка',next?fmtD(next.d):'–',next?'день '+next.n:'финиш','ic-cal']])+demoLine()+
  `<div class="grid"><section class="card span2"><h2>180 дней</h2><p class="hint">Чем темнее клетка, тем больше привычек отмечено. Оранжевая рамка – контрольные точки.</p>
   <div class="cal">${cells}</div><div class="leg">меньше ${[0,.34,.67,1].map(n=>`<i style="background:${n?`color-mix(in oklab,var(--acc) ${Math.round(18+n*82)}%,var(--soft))`:'var(--line)'}"></i>`).join('')} больше</div></section>
@@ -626,7 +645,10 @@ function vProgress(){const t=today(),st=S.settings,off=(P(st.lockStart).getDay()
  <section class="card span2"><h2>Моменты</h2><p class="hint">Фото дня из «Итога дня».</p>
   ${dph.length?`<div class="gal">${dph.map(p=>`<figure><img src="${p.url}" data-full="${p.url}" data-cap="${esc(capOf(p))}" alt="Фото ${fmtD(p.d)}"><figcaption>${esc(capOf(p))}</figcaption></figure>`).join('')}</div>`:hog('Пока нет фото дня. Добавь первое на главной в «Итоге дня».')}</section>
  <section class="card span2"><h2>Контрольные точки</h2><p class="hint">Вопросы из шаблона рефлексии открываются в свой день.</p>
-  ${CPS.map(([n,x])=>{const d=add(st.lockStart,n-1),R=S.refl[d]||{},open=d<=t;return `<details${open&&!R.q0?' open':''}><summary>День ${n} · ${fmtD(d)} – ${x}${open?'':' · откроется '+fmtD(d)}</summary>${open?`<form data-form="refl" data-v="${d}" class="refl">${QS.map((q,i)=>`<div class="lbl">${q}</div><textarea name="q${i}">${esc(R['q'+i])}</textarea>`).join('')}<button class="btn">Сохранить</button></form>`:''}</details>`}).join('')}
+  <div class="kps">${CPS.map(([n,x])=>{const d=add(st.lockStart,n-1),R=S.refl[d]||{},open=d<=t,done=!!(R.q0||R.q1||R.q2||R.q3),left=dd(t,d),cls=done?'done':open?'open':'soon';
+   const stt=done?'готово':open?'пора ответить':'через '+left+' '+plural(left,'день','дня','дней');
+   return `<details class="kp ${cls}"${open&&!done?' open':''}><summary><span class="kpn"><b>${n}</b><small>день</small></span><span class="kpt"><b>${x[0].toUpperCase()+x.slice(1)}</b><small>${fmtD(d)}</small></span><span class="kpst">${stt}</span></summary>
+   ${open?`<form data-form="refl" data-v="${d}" class="refl">${QS.map((q,i)=>`<label class="rq"><span class="rqn">${i+1}</span><span class="rqt">${q}</span><textarea name="q${i}" placeholder="Мой ответ">${esc(R['q'+i])}</textarea></label>`).join('')}<button class="btn" style="margin-top:16px">Сохранить</button></form>`:`<p class="kpsoon">Откроется ${fmtD(d)}. Здесь будут четыре вопроса для рефлексии.</p>`}</details>`}).join('')}</div>
  </section></div>`}
 
 /* ================== настройки ================== */
@@ -637,7 +659,7 @@ function vSettings(){const st=S.settings;
   <div class="lbl">Строка на главной</div><input type="text" name="mission" value="${esc(st.mission)}">
   <div class="lbl">Старт lock-in (финиш считается сам: ${fmtD(lockEnd())})</div><input type="date" name="lockStart" value="${st.lockStart}">
   <div class="lbl">Сессия: начало и конец</div><div class="row"><input type="date" name="sessStart" value="${st.sessStart}"><input type="date" name="sessEnd" value="${st.sessEnd}"></div>
-  <div class="lbl">Учёба в неделю, ч · проект с Беллой, ч · в сессию, ч</div><div class="row"><input type="number" name="studyGoal" value="${st.studyGoal}"><input type="number" name="bellaGoal" value="${st.bellaGoal}"><input type="number" name="bellaSess" value="${st.bellaSess}"></div>
+  <div class="lbl">Учёба в неделю (ч), проект с Беллой (ч), в сессию (ч)</div><div class="row"><input type="number" name="studyGoal" value="${st.studyGoal}"><input type="number" name="bellaGoal" value="${st.bellaGoal}"><input type="number" name="bellaSess" value="${st.bellaSess}"></div>
   <div class="lbl">Камера</div><input type="text" name="camName" value="${esc(st.camName||'DJI Osmo Pocket 4 Creator Combo')}">
   <div class="lbl">Цель копилки, ₽</div><input type="number" name="camera" value="${st.camera}">
   <button class="btn" style="margin-top:14px">Сохранить</button></form></section>
@@ -675,14 +697,14 @@ function bars(el,cats,ser){const W=el.clientWidth,H=el.clientHeight;if(W<80||H<8
   g+=`<rect x="${cx-tw/2}" y="${pt}" width="${tw}" height="${H-pb-pt}" rx="${Math.min(10,tw/2)}" fill="light-dark(rgba(255,255,255,.65),rgba(255,255,255,.06))"/>`;
   ser.forEach((s,j)=>{const v=s.v[i],x=x0+j*(bw+2),y=Y(v),h=H-pb-y,r=Math.min(4,h);
    if(h>0.5)g+=`<path d="M${x} ${H-pb}V${y+r}Q${x} ${y} ${x+r} ${y}H${x+bw-r}Q${x+bw} ${y} ${x+bw} ${y+r}V${H-pb}Z" fill="${s.c}"/>`;
-   g+=`<rect x="${x-1}" y="${pt}" width="${bw+2}" height="${H-pb-pt}" fill="transparent" data-tip="${esc(c.tip)} · ${s.n}: ${v.toFixed(1).replace('.',',')} ч"/>`});
+   g+=`<rect x="${x-1}" y="${pt}" width="${bw+2}" height="${H-pb-pt}" fill="transparent" data-tip="${esc(c.tip)}, ${s.n}: ${v.toFixed(1).replace('.',',')} ч"/>`});
   if(W>=520||i%2==0)g+=`<text x="${cx}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--mute)">${c.l}</text>`});
  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`}
 const CH={
- weight:el=>line(el,S.body.filter(b=>b.w).sort((a,b)=>a.d<b.d?-1:1).map(b=>({x:fmtD(b.d),y:+b.w,tip:`${fmtD(b.d)} · ${num(b.w)} кг`})),'var(--c1)',v=>v.toFixed(1).replace('.',',')),
- push:el=>line(el,S.pushups.slice().sort((a,b)=>a.d<b.d?-1:1).map(p=>({x:fmtD(p.d),y:+p.n,tip:`${fmtD(p.d)} · ${LADDER[p.st]} · ${p.n} раз`})),'var(--c2)',v=>Math.round(v)),
- energy:el=>{const t=today(),pts=[];for(let i=29;i>=0;i--){const d=add(t,-i),e=dayR(d).energy;if(e)pts.push({x:fmtD(d),y:e,tip:`${fmtD(d)} · энергия ${e}`})}line(el,pts,'var(--c1)',v=>Math.round(v),[1,5])},
- savings:el=>{let c=0;line(el,S.savings.slice().sort((a,b)=>a.d<b.d?-1:1).map(s=>{c+=+s.a;return{x:fmtD(s.d),y:c,tip:`${fmtD(s.d)} · +${rub(s.a)} · всего ${rub(c)}`}}),'var(--c1)',v=>v>=1000?Math.round(v/1000)+'к':Math.round(v))},
+ weight:el=>line(el,S.body.filter(b=>b.w).sort((a,b)=>a.d<b.d?-1:1).map(b=>({x:fmtD(b.d),y:+b.w,tip:`${fmtD(b.d)}, ${num(b.w)} кг`})),'var(--c1)',v=>v.toFixed(1).replace('.',',')),
+ push:el=>line(el,S.pushups.slice().sort((a,b)=>a.d<b.d?-1:1).map(p=>({x:fmtD(p.d),y:+p.n,tip:`${fmtD(p.d)}, ${LADDER[p.st]}, ${p.n} раз`})),'var(--c2)',v=>Math.round(v)),
+ energy:el=>{const t=today(),pts=[];for(let i=29;i>=0;i--){const d=add(t,-i),e=dayR(d).energy;if(e)pts.push({x:fmtD(d),y:e,tip:`${fmtD(d)}, энергия ${e}`})}line(el,pts,'var(--c1)',v=>Math.round(v),[1,5])},
+ savings:el=>{let c=0;line(el,S.savings.slice().sort((a,b)=>a.d<b.d?-1:1).map(s=>{c+=+s.a;return{x:fmtD(s.d),y:c,tip:`${fmtD(s.d)}, +${rub(s.a)}, всего ${rub(c)}`}}),'var(--c1)',v=>v>=1000?Math.round(v/1000)+'к':Math.round(v))},
  focus:el=>{const ws=wk(today()),cats=[],a=[],b=[],ds=Object.keys(S.days).sort()[0]||today();for(let i=7;i>=0;i--){const w=add(ws,-7*i);if(add(w,6)<ds)continue;cats.push({l:fmtD(w),tip:`Неделя с ${fmtD(w)}`});a.push(weekSum(w,'study')/60);b.push(weekSum(w,'bella')/60)}
   bars(el,cats,[{n:'Учёба',c:'var(--c1)',v:a},{n:'Проект',c:'var(--c2)',v:b}])}};
 const ro=new ResizeObserver(es=>es.forEach(e=>e.target._draw&&e.target._draw()));
