@@ -100,6 +100,11 @@ button,input,select,textarea{font:inherit;color:inherit}
   <linearGradient id="gPeach" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE0CC"/><stop offset="1" stop-color="#F49A72"/></linearGradient>
   <linearGradient id="gCream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E1E6EE"/></linearGradient>
   <linearGradient id="gHog" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B08A70"/><stop offset="1" stop-color="#6E4E3B"/></linearGradient>
+  <linearGradient id="gHyr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C7A68A"/><stop offset="1" stop-color="#86685A"/></linearGradient>
+  <linearGradient id="gOwl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CDBEF7"/><stop offset="1" stop-color="#7F69D6"/></linearGradient>
+  <linearGradient id="gSeal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B7C8DA"/><stop offset="1" stop-color="#5E7590"/></linearGradient>
+  <filter id="hand" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="3" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 .3 0 0 0 0 .24 0 0 0 0 .2 0 0 0 .16 0" result="g2"/><feComposite in="g2" in2="d" operator="in" result="g3"/><feMerge><feMergeNode in="d"/><feMergeNode in="g3"/></feMerge></filter>
+  <path id="hstar" d="M0-7C.8-3 1.4-2.4 6.6-2.2 3.2.3 2.4 1.6 4.1 6.4.6 3.8-.6 3.8-4.1 6.4-2.4 1.6-3.2.3-6.6-2.2-1.4-2.4-.8-3 0-7z"/>
   <path id="star" d="M0-8L2.2-2.2 8 0 2.2 2.2 0 8-2.2 2.2-8 0-2.2-2.2z"/>
  </defs>
  <symbol id="il-sun" viewBox="0 0 120 120"><ellipse cx="60" cy="108" rx="30" ry="5" fill="#000" opacity=".07"/><circle cx="56" cy="52" r="34" fill="url(#gSun)"/><circle cx="44" cy="40" r="10" fill="#fff" opacity=".4"/><path d="M70 92c-9 0-14-5-14-11 0-6 5-11 12-11 2-6 8-10 15-9 7 1 11 7 11 13 6 0 9 4 9 9s-4 9-10 9z" fill="url(#gCream)"/></symbol>
@@ -109,6 +114,86 @@ button,input,select,textarea{font:inherit;color:inherit}
  <symbol id="il-kb" viewBox="0 0 120 120"><ellipse cx="60" cy="100" rx="42" ry="5" fill="#000" opacity=".08"/><g transform="rotate(-18 60 60)"><rect x="30" y="55" width="60" height="10" rx="5" fill="#C9D0DC"/><rect x="48" y="54" width="24" height="12" rx="6" fill="#FFB547"/><rect x="14" y="36" width="14" height="48" rx="7" fill="url(#gGreen)"/><rect x="26" y="42" width="10" height="36" rx="5" fill="url(#gGreen)"/><rect x="92" y="36" width="14" height="48" rx="7" fill="url(#gGreen)"/><rect x="84" y="42" width="10" height="36" rx="5" fill="url(#gGreen)"/><path d="M19 44v14M97 44v14" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/></g></symbol>
  <symbol id="il-cam" viewBox="0 0 120 120"><ellipse cx="60" cy="106" rx="38" ry="5" fill="#000" opacity=".08"/><rect x="36" y="30" width="26" height="14" rx="5" fill="#2F6FED"/><rect x="16" y="40" width="88" height="58" rx="16" fill="url(#gSky)"/><circle cx="60" cy="69" r="21" fill="#fff"/><circle cx="60" cy="69" r="14" fill="#1C2740"/><circle cx="55" cy="64" r="4" fill="#fff" opacity=".85"/><circle cx="89" cy="53" r="5" fill="#FFB547"/><path d="M26 54h10" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/></symbol>
  <symbol id="il-books" viewBox="0 0 120 120"><ellipse cx="60" cy="104" rx="40" ry="5" fill="#000" opacity=".07"/><rect x="22" y="78" width="76" height="20" rx="5" fill="url(#gLil)"/><rect x="88" y="81" width="6" height="14" rx="2" fill="#fff" opacity=".8"/><rect x="30" y="58" width="66" height="20" rx="5" fill="url(#gPeach)"/><rect x="86" y="61" width="6" height="14" rx="2" fill="#fff" opacity=".8"/><rect x="24" y="38" width="70" height="20" rx="5" fill="url(#gSky)"/><rect x="84" y="41" width="6" height="14" rx="2" fill="#fff" opacity=".8"/><path d="M40 38V24l6 5 6-5v14" fill="#FFB547"/></symbol>
+ <symbol id="il-hyrax" viewBox="0 0 120 120"><g filter="url(#hand)" stroke="#4B3A30" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="64" cy="104" rx="44" ry="4.5" fill="#000" opacity=".07" stroke="none"/>
+  <rect x="38" y="88" width="11" height="13" rx="4" fill="#6E5444"/><rect x="52" y="89" width="11" height="12" rx="4" fill="#6E5444"/><rect x="84" y="88" width="11" height="13" rx="4" fill="#6E5444"/><rect x="97" y="87" width="10" height="13" rx="4" fill="#6E5444"/>
+  <path d="M20 68C20 46 40 34 68 34c28 0 44 16 44 38 0 16-12 24-34 24H42C28 96 20 84 20 68z" fill="#B89474"/>
+  <path d="M60 40c18-6 40 0 46 18-12-6-30-8-46-4z" fill="#9C785C" stroke="none" opacity=".55"/>
+  <path d="M30 84c12 10 40 12 58 8" fill="none" stroke="#E3CDB4" stroke-width="7" opacity=".7"/>
+  <path d="M54 40c-3-10 9-14 12-4" fill="#9C785C"/><path d="M57 39c-1-4 4-6 6-2" fill="#D9B6A0" stroke="none"/>
+  <ellipse cx="34" cy="60" rx="9" ry="7" fill="#8C6B53" stroke="none" opacity=".35"/>
+  <path d="M8 66c0-6 6-10 14-9 6 1 8 6 7 11-2 5-8 7-14 6-5-1-7-4-7-8z" fill="#E3CDB4"/>
+  <ellipse cx="10" cy="64" rx="4" ry="3.2" fill="#2E2523"/>
+  <path d="M13 72c1 7 7 8 9 2z" fill="#E59A9A"/>
+  <ellipse cx="32" cy="58" rx="4" ry="4.6" fill="#2A201C"/><circle cx="33.4" cy="56.3" r="1.4" fill="#fff" stroke="none"/>
+  <circle cx="40" cy="70" r="4" fill="#F0A0A0" stroke="none" opacity=".45"/>
+  <g stroke-width="1" opacity=".7" fill="none"><path d="M16 62l-9-5M17 65l-10-1M28 52l-4-9M31 51l1-9"/></g>
+  <path d="M72 50c6-2 12-2 16 1M70 60c6-2 14-2 20 2M80 70c4-1 8 0 11 2" fill="none" stroke-width="1" opacity=".35"/></g></symbol>
+ <symbol id="il-dachs" viewBox="0 0 120 120"><g filter="url(#hand)" stroke="#2B2425" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="60" cy="104" rx="46" ry="4.5" fill="#000" opacity=".07" stroke="none"/>
+  <path d="M22 56C12 52 6 40 10 30c4 10 10 16 18 18" fill="#2F2A2B"/>
+  <rect x="24" y="80" width="9" height="20" rx="4" fill="#C99A62"/><rect x="36" y="82" width="9" height="18" rx="4" fill="#B5864F"/><rect x="70" y="80" width="9" height="20" rx="4" fill="#C99A62"/><rect x="82" y="82" width="9" height="18" rx="4" fill="#B5864F"/>
+  <path d="M18 66c0-12 8-18 20-18h40c12 0 18 8 18 18 0 12-8 18-18 18H36c-12 0-18-6-18-18z" fill="#2F2A2B"/>
+  <path d="M30 84q3 6 6 0q3 6 6 0q3 6 6 0q3 6 6 0q3 6 6 0q3 6 6 0" fill="#2F2A2B"/>
+  <path d="M80 74c6 6 14 4 16-4" fill="#C99A62"/>
+  <path d="M40 56c10-4 24-4 34 0" fill="none" stroke="#6A6264" stroke-width="1.2" opacity=".6"/>
+  <circle cx="92" cy="46" r="16" fill="#2F2A2B"/>
+  <path d="M96 48c8-3 16 0 16 6s-8 8-14 6c-4-2-5-8-2-12z" fill="#C99A62"/>
+  <ellipse cx="110" cy="51" rx="3.6" ry="3" fill="#161213"/>
+  <path d="M104 58q3 2 6 0" fill="none" stroke-width="1.2"/>
+  <ellipse cx="94" cy="36" rx="3" ry="2" fill="#D9AE74" stroke="none"/>
+  <circle cx="96" cy="43" r="3.6" fill="#120E0F"/><circle cx="97.3" cy="41.5" r="1.3" fill="#fff" stroke="none"/>
+  <ellipse cx="96" cy="53" rx="5" ry="3" fill="#D9AE74" stroke="none" opacity=".9"/>
+  <path d="M84 34c-9 2-12 16-8 30 2 6 8 6 10 0 2-6 0-10 2-16 1-6 0-12-4-14z" fill="#3A3436"/>
+  <path d="M79 52q2 4 0 8M83 50q2 5 1 10" fill="none" stroke="#6A6264" stroke-width="1" opacity=".7"/>
+  <circle cx="101" cy="56" r="3" fill="#F0A0A0" stroke="none" opacity=".4"/></g></symbol>
+ <symbol id="il-owl" viewBox="0 0 120 120"><g filter="url(#hand)" stroke="#4A3F4F" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M10 98c30-4 70-4 100 0" fill="none" stroke="#8A6B50" stroke-width="5"/>
+  <path d="M92 97c4-6 12-8 16-6-3 5-9 8-16 6zM22 98c-4-5-12-6-15-4 3 4 9 6 15 4z" fill="#8FB27A" stroke-width="1.2"/>
+  <path d="M42 26l6 12-12 2zM78 26l-6 12 12 2z" fill="#8C7FA3"/>
+  <path d="M60 24c22 0 30 16 30 34v16c0 16-12 24-30 24S30 90 30 74V58c0-18 8-34 30-34z" fill="#A79BB8"/>
+  <path d="M32 60c-8 8-8 24 0 30 4-8 4-20 0-30zM88 60c8 8 8 24 0 30-4-8-4-20 0-30z" fill="#8C7FA3"/>
+  <ellipse cx="60" cy="80" rx="17" ry="15" fill="#EDE4F2"/>
+  <g fill="none" stroke-width="1.1" opacity=".55"><path d="M51 76l3 3 3-3M60 82l3 3 3-3M65 75l3 3 3-3M53 88l3 3 3-3M63 89l3 3 3-3"/></g>
+  <path d="M60 38c-6-4-22-2-24 10-2 12 10 18 24 12 14 6 26 0 24-12-2-12-18-14-24-10z" fill="#E9E0EE"/>
+  <circle cx="49" cy="49" r="7.5" fill="#2A2330"/><circle cx="71" cy="49" r="7.5" fill="#2A2330"/>
+  <circle cx="51.5" cy="46.5" r="2.6" fill="#fff" stroke="none"/><circle cx="73.5" cy="46.5" r="2.6" fill="#fff" stroke="none"/>
+  <path d="M56 58l4 6 4-6z" fill="#E3A452"/>
+  <circle cx="41" cy="60" r="3.5" fill="#F0A0A0" stroke="none" opacity=".45"/><circle cx="79" cy="60" r="3.5" fill="#F0A0A0" stroke="none" opacity=".45"/>
+  <path d="M50 96v4M54 96v4M66 96v4M70 96v4" stroke="#E3A452" stroke-width="2.6"/></g></symbol>
+ <symbol id="il-seal" viewBox="0 0 120 120"><g filter="url(#hand)" stroke="#45505A" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="62" cy="100" rx="48" ry="4.5" fill="#000" opacity=".07" stroke="none"/>
+  <path d="M96 82c8-6 16-6 18-2-4 2-6 6-4 12-6 0-10-4-14-10z" fill="#8F9EAA"/>
+  <path d="M18 70c0-14 10-24 26-24 10 0 14 8 22 12 14 6 36 8 36 24 0 10-12 14-40 14H34C24 96 18 84 18 70z" fill="#A9B6C0"/>
+  <path d="M30 92c16 4 46 4 62 0" fill="none" stroke="#DCE3E8" stroke-width="7" opacity=".8"/>
+  <g fill="#8796A3" stroke="none" opacity=".6"><circle cx="62" cy="66" r="2.5"/><circle cx="72" cy="72" r="2"/><circle cx="80" cy="68" r="2.4"/><circle cx="56" cy="74" r="1.8"/><circle cx="88" cy="76" r="2"/></g>
+  <path d="M40 84c-6 6-6 12 2 12 6 0 8-6 8-10z" fill="#8F9EAA"/>
+  <circle cx="34" cy="54" r="18" fill="#A9B6C0"/>
+  <ellipse cx="24" cy="60" rx="9" ry="7" fill="#DCE3E8"/>
+  <ellipse cx="18" cy="57" rx="3.4" ry="2.6" fill="#24292E"/>
+  <path d="M20 64q3 2 6 0" fill="none" stroke-width="1.2"/>
+  <circle cx="30" cy="49" r="3.6" fill="#1D2226"/><circle cx="31.3" cy="47.6" r="1.3" fill="#fff" stroke="none"/>
+  <circle cx="42" cy="50" r="3.2" fill="#1D2226"/><circle cx="43.1" cy="48.8" r="1.1" fill="#fff" stroke="none"/>
+  <g stroke-width="1" fill="none" opacity=".7"><path d="M20 60l-10-1M20 62l-9 3M28 60l8 2"/></g>
+  <circle cx="36" cy="60" r="3.4" fill="#F0A0A0" stroke="none" opacity=".4"/>
+  <g fill="none" stroke="#9DB7D0" stroke-width="1.2"><circle cx="14" cy="34" r="2.5"/><circle cx="20" cy="26" r="1.8"/><circle cx="12" cy="22" r="1.3"/></g></g></symbol>
+ <symbol id="il-otter" viewBox="0 0 120 120"><g filter="url(#hand)" stroke="#4A3A2E" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="60" cy="106" rx="34" ry="4.5" fill="#000" opacity=".07" stroke="none"/>
+  <path d="M78 96c14 2 24-4 26-14-8 6-16 6-26 6z" fill="#7A5C46"/>
+  <path d="M60 34c18 0 26 14 26 32v20c0 12-10 18-26 18S34 98 34 86V66c0-18 8-32 26-32z" fill="#8A6A52"/>
+  <ellipse cx="60" cy="80" rx="16" ry="18" fill="#D9C3A8"/>
+  <ellipse cx="48" cy="102" rx="7" ry="4" fill="#6E5444"/><ellipse cx="72" cy="102" rx="7" ry="4" fill="#6E5444"/>
+  <circle cx="60" cy="40" r="20" fill="#8A6A52"/>
+  <circle cx="42" cy="30" r="5" fill="#7A5C46"/><circle cx="78" cy="30" r="5" fill="#7A5C46"/>
+  <path d="M46 46c2-6 8-8 14-8s12 2 14 8c0 7-6 11-14 11s-14-4-14-11z" fill="#D9C3A8"/>
+  <ellipse cx="60" cy="44" rx="4" ry="3" fill="#2E2523"/>
+  <path d="M56 50q4 3 8 0" fill="none" stroke-width="1.2"/>
+  <circle cx="51" cy="36" r="3.4" fill="#231A15"/><circle cx="52.3" cy="34.6" r="1.2" fill="#fff" stroke="none"/>
+  <circle cx="69" cy="36" r="3.4" fill="#231A15"/><circle cx="70.3" cy="34.6" r="1.2" fill="#fff" stroke="none"/>
+  <g stroke-width="1" fill="none" opacity=".65"><path d="M50 46l-10-1M50 49l-9 2M70 46l10-1M70 49l9 2"/></g>
+  <circle cx="46" cy="44" r="3.4" fill="#F0A0A0" stroke="none" opacity=".45"/><circle cx="74" cy="44" r="3.4" fill="#F0A0A0" stroke="none" opacity=".45"/>
+  <path d="M60 70c-5-6-14-2-10 4 3 4 10 8 10 8s7-4 10-8c4-6-5-10-10-4z" fill="#E8A1A8"/>
+  <path d="M44 66c4 4 8 6 12 6M76 66c-4 4-8 6-12 6" fill="none" stroke="#7A5C46" stroke-width="5"/></g></symbol>
  <symbol id="il-hog" viewBox="0 0 120 120"><ellipse cx="58" cy="102" rx="40" ry="5" fill="#000" opacity=".08"/><path d="M18 90 10 78l10-6-6-12 14-2-2-13 14 2 4-12 10 8 8-10 6 12 12-4v12l10 2-4 10 6 8-6 16z" fill="url(#gHog)"/><path d="M84 58c13 0 24 10 27 19-6 7-17 13-29 11-6-8-6-23 2-30z" fill="#F3DCC4"/><circle cx="110" cy="77" r="3.6" fill="#2A2420"/><circle cx="95" cy="69" r="3.2" fill="#2A2420"/><circle cx="96" cy="68" r="1" fill="#fff"/><circle cx="96" cy="80" r="4.5" fill="#FF9C9C" opacity=".5"/><ellipse cx="40" cy="94" rx="8" ry="4.5" fill="#5A3F30"/><ellipse cx="72" cy="94" rx="8" ry="4.5" fill="#5A3F30"/><path d="M50 30c-2-8 4-14 12-14-1 8-6 13-12 14z" fill="url(#gLeaf)"/><path d="M52 29c3-4 6-7 9-10" stroke="#3E9B4F" stroke-width="1.5" fill="none" stroke-linecap="round"/></symbol>
  <symbol id="il-photo" viewBox="0 0 120 120"><g transform="rotate(-8 60 60)"><rect x="24" y="20" width="72" height="84" rx="8" fill="url(#gCream)" stroke="#DCE2EC"/><rect x="31" y="27" width="58" height="52" rx="5" fill="url(#gSky)"/><circle cx="74" cy="42" r="7" fill="url(#gSun)"/><path d="M31 79l18-22 12 13 9-9 19 18z" fill="url(#gLeaf)"/></g></symbol>
  <symbol id="ic-set" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></g></symbol>
@@ -382,6 +467,7 @@ const RIT=[{id:'water',t:'Тёплая вода'},{id:'complex',t:'Компле�
 const LADDER=['С колен','От стола','От опоры пониже','Медленные опускания с прямых ног','Полные отжимания'];
 const SRC=['Авито','ВБ Ресейл','Стипендия','Другое'];
 const PK=[['body','Тело'],['fold','Складка сидя'],['hair','Волосы']];
+const pkAll=()=>PK.concat((S.pkinds||[]).map(x=>[x.k,x.n]));
 const DIRN={study:'Учёба',bella:'Проект с Беллой',body:'Тело и здоровье',care:'Забота о себе',money:'Деньги и пространство',mind:'Ум и удовольствие'};
 const TAGN={core:'lock-in',grow:'рост',once:'разово',care:'уход',meas:'замер'};
 const GOALS=[
@@ -483,7 +569,8 @@ const capOf=p=>fmtD(p.d)+(p.c?' – '+p.c:'');
 const phRow=(p,date=1)=>`<li><img src="${p.url}" data-full="${p.url}" data-cap="${esc(capOf(p))}" alt="" class="prow"><span class="grow">${date?`<input type="date" value="${p.d}" data-pm="${p.id}.d" aria-label="Дата фото" style="min-height:38px;padding:6px 10px;margin-bottom:6px">`:''}<input type="text" value="${esc(p.c)}" data-pm="${p.id}.c" placeholder="Подпись" style="min-height:38px;padding:6px 10px"></span><button class="x" data-a="delph" data-v="${p.id}" aria-label="Удалить фото">×</button></li>`;
 const upBtn=(kind,txt,cls='btn')=>`<label class="${cls} up">${txt}<input type="file" accept="image/*" data-up="${kind}"></label>`;
 let MI=0;
-const masc=()=>{const L=PH.filter(p=>p.kind=='mascot');if(!L.length)return'<svg><use href="#il-hog"/></svg>';return `<img class="mimg" src="${L[(dd('2026-01-01',today())+MI++)%L.length].url}" alt="">`};
+const MASC=['il-hyrax','il-dachs','il-owl','il-seal','il-otter'];
+const masc=()=>{const L=PH.filter(p=>p.kind=='mascot');if(!L.length)return`<svg><use href="#${MASC[(dd('2026-01-01',today())+MI++)%MASC.length]}"/></svg>`;return `<img class="mimg" src="${L[(dd('2026-01-01',today())+MI++)%L.length].url}" alt="">`};
 const hog=t=>`<div class="emp">${masc()}<span>${t}</span></div>`;
 
 const day=d=>S.days[d]||(S.days[d]={grow:{},rit:{},focus:{study:0,bella:0},wins:['','','']});
@@ -518,6 +605,10 @@ function jointGoals(){const j=J(),n=jDays(),ms=j.ms.map((m,i)=>({...m,i})).sort(
    <div class="lbl">Дата старта</div><input type="date" data-f="jstart" value="${j.start}" style="max-width:220px">
    <p class="hint" style="margin:18px 0 10px">Если случился срыв, это не провал, а данные. Счётчик начнётся заново, лучшая серия сохранится.</p>
    <button class="btn ghost" data-a="jreset">Начать заново</button></details></section>`}
+function studyJournal(){const E=Object.keys(S.days).filter(k=>S.days[k].slog||S.days[k].blog).sort().reverse();
+ const li=k=>{const D=S.days[k];return `<li><span class="grow"><b style="font-weight:500">${fmtD(k)}</b>${D.slog?`<span class="hx"><em><span style="color:var(--acc)">Учёба:</span> ${esc(D.slog)}</em></span>`:''}${D.blog?`<span class="hx"><em><span style="color:var(--org)">Проект:</span> ${esc(D.blog)}</em></span>`:''}</span></li>`};
+ return `<section class="card span2"><h2>Журнал учёбы</h2><p class="hint">Что ты сделала по учёбе и проекту, по дням. Записывается на главной в карточке «Фокус».</p>
+  ${E.length?`<ul class="list">${E.slice(0,5).map(li).join('')}</ul>${E.length>5?`<details><summary>Ещё ${E.length-5} ${plural(E.length-5,'день','дня','дней')}</summary><ul class="list">${E.slice(5).map(li).join('')}</ul></details>`:''}`:hog('Пока пусто. Запиши первый день в карточке «Фокус» на главной.')}</section>`}
 const demoLine=()=>S.settings.demo?`<p class="demo">Сейчас тут примеры, чтобы было видно, как всё работает. Сотри их в настройках, когда начнёшь вести по-настоящему.</p>`:'';
 const meter=(name,val,max,txt,cls='')=>`<div class="meter"><div class="h">${name}<span>${txt}</span></div><div class="track"><i class="${cls}" style="width:${Math.min(100,max?val/max*100:0)}%"></i></div></div>`;
 const delta=(a,b,f)=>{const d=a-b;if(!b&&!a)return'';return `<span class="dl ${d>=0?'u':'d'}">${d>=0?'↑':'↓'} ${f(Math.abs(d))}</span>`};
@@ -530,17 +621,12 @@ function vHome(){const t=today(),D=day(t),st=S.settings,h=new Date().getHours(),
  const wcount=S.workouts.filter(w=>w.d>=ws&&w.d<=add(ws,6)).length,tm=S.timer,run=!!tm.start,dph=PH.filter(p=>p.kind=='day'&&p.d==t),tot=total();
  const chips=`<span class="chip"><svg><use href="#ic-cal"/></svg>${WD[dt.getDay()]}, ${dt.getDate()} ${MON[dt.getMonth()]}</span>${sm?'<span class="chip b">Режим сессии</span>':toS>0?`<span class="chip">до сессии ${toS} ${plural(toS,'день','дня','дней')}</span>`:''}`;
  return head(`${gr}, <span>${esc(st.name)}</span>`,`«${esc(st.mission)}»`,pic,chips,'home')+
- stats([['Lock in 180',ld>0&&ld<=180?`День ${ld}`:ld<=0?'Скоро':'Финиш',`финиш ${fmtD(lockEnd())}`,'ic-flag'],['Фокус сегодня',hm(fm),`вчера: ${hm(fy)}`+delta(fm,fy,hm),'ic-clock'],['Привычки сегодня',`${habN(t)}/${S.habits.length}`,`вчера: ${habN(add(t,-1))}`,'ic-check'],['Копилка на камеру',rub(tot),`${Math.round(tot/st.camera*100)}% от цели`,'ic-cam']])+demoLine()+backupNote()+
+ stats([['Lock in 180',ld>0&&ld<=180?`День ${ld}`:ld<=0?'Скоро':'Финиш',`финиш ${fmtD(lockEnd())}`,'ic-flag'],['Фокус сегодня',hm(fm),`вчера: ${hm(fy)}`+delta(fm,fy,hm),'ic-clock'],['Учёба за неделю',hm(wst),`цель ${st.studyGoal} ч`,'ic-check'],['Копилка на камеру',rub(tot),`${Math.round(tot/st.camera*100)}% от цели`,'ic-cam']])+demoLine()+backupNote()+
  `<div class="cols"><div class="stackc">
- <section class="card"><h2>Утро</h2><p class="hint">Сначала ритуал, потом план на день.</p>
-  <div class="pills">${RIT.map(r=>`<button class="pill" data-a="rit" data-v="${r.id}" aria-pressed="${!!D.rit[r.id]}">${r.t}</button>`).join('')}</div>
-  <div class="lbl">Энергия</div><div class="en">${[1,2,3,4,5].map(n=>`<button data-a="energy" data-v="${n}" aria-pressed="${D.energy==n}" aria-label="Энергия ${n}">${n}</button>`).join('')}</div>
+ <section class="card"><h2>Утро</h2><p class="hint">Энергия и главное дело на сегодня.</p>
+  <div class="lbl" style="margin-top:0">Энергия</div><div class="en">${[1,2,3,4,5].map(n=>`<button data-a="energy" data-v="${n}" aria-pressed="${D.energy==n}" aria-label="Энергия ${n}">${n}</button>`).join('')}</div>
   ${D.energy&&D.energy<=2?'<p class="note">Тяжёлый день. Сделай минимумы и одно главное дело – этого достаточно.</p>':''}
   <div class="lbl">Одно главное дело</div><input type="text" data-f="main" value="${esc(D.main)}" placeholder="Если сегодня сделаю только одно…">
- </section>
- <section class="card"><h2>Привычки</h2><p class="hint">Делаю и отмечаю. Пропуск ничего не ломает. Список меняется в настройках.</p>
-  <div class="pills">${S.habits.filter(x=>x.k=='grow').map(g=>`<button class="pill" data-a="hab" data-v="${g.id}" aria-pressed="${!!D.grow[g.id]}">${esc(g.t)}</button>`).join('')}</div>
-  ${S.habits.some(x=>x.k=='care')?`<div class="lbl">Уход</div><div class="pills">${S.habits.filter(x=>x.k=='care').map(g=>`<button class="pill k" data-a="hab" data-v="${g.id}" aria-pressed="${!!D.grow[g.id]}">${esc(g.t)}</button>`).join('')}</div>`:''}
  </section>
  ${jointHome()}
  <section class="card"><h2>Неделя</h2>
@@ -556,12 +642,16 @@ function vHome(){const t=today(),D=day(t),st=S.settings,h=new Date().getHours(),
   <div class="row">${run?'<button class="btn" data-a="tpause">Пауза</button>':`<button class="btn" data-a="tstart">${tm.acc?'Продолжить':'Старт'}</button>`}
   <button class="btn ghost" data-a="tstop" ${run||tm.acc?'':'disabled'}>Стоп и записать</button><button class="btn ghost" data-a="tplus">+15 мин</button></div>
   <p class="hint" style="margin:12px 0 0">Сегодня: учёба ${hm(D.focus.study)}, проект ${hm(D.focus.bella)}</p>
+  <details class="slog"${D.slog||D.blog?' open':''}><summary>Что я сделала сегодня по учёбе и проекту</summary>
+   <div class="lbl">Учёба</div><textarea data-f="slog" placeholder="Например: разобрала 3 билета, сделала 20 карточек, поняла тему про внимание">${esc(D.slog||'')}</textarea>
+   <div class="lbl">Проект с Беллой</div><textarea data-f="blog" placeholder="Например: дописала отчёт, нашла 2 методики">${esc(D.blog||'')}</textarea></details>
  </section>
  <section class="card"><h2>Итог дня</h2>
-  ${D.closed?`<div class="closed">${masc()}<div>День закрыт: «${esc(D.word||'без слова')}»${D.wins.filter(Boolean).length?'<br><small>'+D.wins.filter(Boolean).map(esc).join(', ')+'</small>':''}</div></div>
+  ${D.closed?`<div class="closed">${masc()}<div>День закрыт: «${esc(D.word||'без слова')}»${D.grat?'<br><small>Благодарна: '+esc(D.grat)+'</small>':''}${D.wins.filter(Boolean).length?'<br><small>Получилось: '+D.wins.filter(Boolean).map(esc).join(', ')+'</small>':''}</div></div>
   <div class="row" style="margin-top:12px"><button class="btn" data-a="copy">Скопировать для созвона</button><button class="btn ghost" data-a="reopen">Открыть заново</button></div>`:
-  `<p class="hint">Одно слово и то, что получилось. Это и дневник, и рассказ для вечернего созвона.</p>
+  `<p class="hint">Одно слово, благодарность и то, что получилось. Это и дневник, и рассказ для вечернего созвона.</p>
   <input type="text" data-f="word" value="${esc(D.word)}" placeholder="День одним словом">
+  <div class="lbl">За что я благодарна</div><textarea data-f="grat" placeholder="Людям, себе, моменту…" style="min-height:64px">${esc(D.grat||'')}</textarea>
   <div class="lbl">Что получилось</div>${[0,1,2].map(i=>`<input type="text" data-f="win${i}" value="${esc(D.wins[i])}" placeholder="${i+1}." style="margin-bottom:8px">`).join('')}
   <div class="row" style="margin-top:6px"><button class="btn k" data-a="close">Закрыть день</button><button class="btn ghost" data-a="copy">Скопировать для созвона</button></div>`}
   <div class="lbl">Фото дня</div>
@@ -592,10 +682,10 @@ function vGoals(){const t=today(),open=S.tasks.filter(x=>!x.done).length,left=dd
 const setsTxt=e=>{const s=e.sets||[];if(!s.length)return'';const u=e.u||'повт',g=[];s.forEach(x=>{const l=g[g.length-1];if(l&&l.r==x.r&&l.kg==x.kg)l.c++;else g.push({r:x.r,kg:x.kg,c:1})});
  return g.map(x=>`${x.c}×${x.r}${e.u?' '+u:''}${e.w&&x.kg?' по '+num(x.kg)+' кг':''}`).join(', ')};
 const exExtra=e=>[...(e.tags||[]).map(t=>t.toLowerCase()),e.note?esc(e.note):''].filter(Boolean).join('; ');
-const lastOf=n=>{const w=S.workouts.filter(w=>w.ex&&w.ex.some(e=>e.n==n)).sort((a,b)=>a.d<b.d?1:-1)[0];return w?{d:w.d,e:w.ex.find(e=>e.n==n)}:null};
+const lastOf=n=>{const w=S.workouts.filter(w=>w.ex&&w.ex.some(e=>e.n==n)).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0)[0];return w?{d:w.d,e:w.ex.find(e=>e.n==n)}:null};
 const stepper=(i,j,f,v,unit)=>`<div class="stp"><button type="button" data-a="wst" data-v="${i}.${j}.${f}.-1" aria-label="Меньше">−</button><input type="number" inputmode="decimal" step="${f=='kg'?'0.5':'1'}" value="${v}" data-ws="${i}.${j}.${f}" aria-label="${unit}"><span>${unit}</span><button type="button" data-a="wst" data-v="${i}.${j}.${f}.1" aria-label="Больше">+</button></div>`;
 function workoutCard(){const t=today(),Dr=S.draft;
- const hist=S.workouts.slice().sort((a,b)=>a.d<b.d?1:-1).slice(0,6).map(w=>`<li><span class="grow">${fmtD(w.d)}<small>${w.ex?w.ex.map(e=>`<span class="hx"><b>${esc(e.n)}</b> ${setsTxt(e)}${exExtra(e)?`<em>${exExtra(e)}</em>`:''}</span>`).join(''):esc(w.x)}${w.note?`<span class="hx"><em>${esc(w.note)}</em></span>`:''}</small></span><button class="x" data-a="delw" data-v="${w.id}" aria-label="Удалить">×</button></li>`).join('');
+ const hist=S.workouts.slice().reverse().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0).slice(0,6).map(w=>`<li><span class="grow">${fmtD(w.d)}<small>${w.ex?w.ex.map(e=>`<span class="hx"><b>${esc(e.n)}</b> ${setsTxt(e)}${exExtra(e)?`<em>${exExtra(e)}</em>`:''}</span>`).join(''):esc(w.x)}${w.note?`<span class="hx"><em>${esc(w.note)}</em></span>`:''}</small></span><button class="x" data-a="delw" data-v="${w.id}" aria-label="Удалить">×</button></li>`).join('');
  if(!Dr)return `<section class="card span2"><div class="ch"><div><h2>Тренировка</h2><p class="hint">Выбираешь дату и упражнения, потом плюс-минус: подходы, повторы, вес. Прошлые цифры подставятся сами.</p></div></div>
   <div class="row"><button class="btn" data-a="wnew">Начать запись тренировки</button>${S.workouts.some(w=>w.ex)?'<button class="btn ghost" data-a="wrep">Повторить прошлую</button>':''}</div>
   ${hist?`<div class="lbl">Последние тренировки</div><ul class="list">${hist}</ul>`:`<div style="margin-top:12px">${hog(today()<S.cycle.start?'Тренировок пока нет. Цикл начнётся '+fmtD(S.cycle.start)+'.':'Тренировок пока нет. Цикл идёт с '+fmtD(S.cycle.start)+' – занеси уже сделанные, дату можно выбрать.')}</div>`}</section>`;
@@ -611,13 +701,13 @@ function workoutCard(){const t=today(),Dr=S.draft;
    <textarea data-wn="${i}" placeholder="Заметка: что ещё было, ощущения, где резинка, какой вес на бедре…" style="margin-top:10px;min-height:64px">${esc(e.note||'')}</textarea></div>`}).join('')}
   <div class="lbl">Заметка ко всей тренировке</div><textarea data-f="wnote" placeholder="Например: супер-сет на бицепс и трицепс дважды, самочувствие" style="min-height:64px">${esc(Dr.note||'')}</textarea>
   <div class="row" style="margin-top:14px"><button class="btn" data-a="wsave" ${Dr.ex.length?'':'disabled'}>Сохранить тренировку</button><button class="btn ghost" data-a="wcancel">Отмена</button></div></section>`}
-function measCmp(){const B=S.body.slice().sort((a,b)=>a.d<b.d?-1:1),M=[['w','Вес','кг'],['wa','Талия','см'],['hi','Бёдра','см'],['ch','Грудь','см']].map(([k,n,u])=>{const v=B.filter(b=>b[k]!=null&&b[k]!=='');if(!v.length)return'';const a=v[0][k],z=v[v.length-1][k],df=Math.round((z-a)*10)/10;return `<div>${n}<b>${num(z)} ${u}</b>${v.length>1?`<span class="dl ${df<=0?'u':'d'}" style="margin:0">${df>0?'+':''}${num(df)}</span>`:''}</div>`}).join('');return M?`<div class="mini m4">${M}</div>`:''}
-function vBody(){const t=today(),c=S.cycle,cw=S.workouts.filter(w=>w.d>=c.start).length,lastB=S.body.slice().sort((a,b)=>a.d<b.d?1:-1)[0],
- lp=S.pushups.slice().sort((a,b)=>a.d<b.d?1:-1)[0],cur=lp?lp.st:0,cycEnd=add(c.start,41),pk=S.ui.pk||'body',pl=PH.filter(p=>p.kind==pk),first=pl[0],last=pl[pl.length-1];
+function measCmp(){const B=S.body.slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0),M=[['w','Вес','кг'],['wa','Талия','см'],['hi','Бёдра','см'],['ch','Грудь','см']].map(([k,n,u])=>{const v=B.filter(b=>b[k]!=null&&b[k]!=='');if(!v.length)return'';const a=v[0][k],z=v[v.length-1][k],df=Math.round((z-a)*10)/10;return `<div>${n}<b>${num(z)} ${u}</b>${v.length>1?`<span class="dl ${df<=0?'u':'d'}" style="margin:0">${df>0?'+':''}${num(df)}</span>`:''}</div>`}).join('');return M?`<div class="mini m4">${M}</div>`:''}
+function vBody(){const t=today(),c=S.cycle,cw=S.workouts.filter(w=>w.d>=c.start).length,lastB=S.body.slice().reverse().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0)[0],
+ lp=S.pushups.slice().reverse().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0)[0],cur=lp?lp.st:0,cycEnd=add(c.start,41),pk=S.ui.pk||'body',pl=PH.filter(p=>p.kind==pk),isC=(S.pkinds||[]).some(x=>x.k==pk),first=pl[0],last=pl[pl.length-1];
  const curW=t<c.start?-1:Math.floor(dd(c.start,t)/7);
  const weeks=Array.from({length:6},(_,i)=>{const ws=add(c.start,i*7),n=S.workouts.filter(w=>w.d>=ws&&w.d<=add(ws,6)).length;return `<div class="wk${i==curW?' now':''}${n>=2?' ok':''}"><b>${n}</b>нед ${i+1}</div>`}).join('');
  return head('Тело и здоровье','Сильное тело, в котором мне хорошо и много энергии.','il-kb',`<span class="chip"><svg><use href="#ic-dumb"/></svg>цикл ${c.n}: ${fmtD(c.start)} – ${fmtD(cycEnd)}</span>`,'body')+
- stats([[`Цикл силовых ${c.n}`,`${cw}/${c.target}`,t<c.start?`старт ${fmtD(c.start)}`:`неделя ${curW+1} из 6`,'ic-dumb'],['Последний вес',lastB&&lastB.w?num(lastB.w)+' кг':'–',lastB?fmtD(lastB.d):'нет записей','ic-scale'],['Отжимания',lp?lp.n+' раз':'–',LADDER[cur].toLowerCase(),'ic-chart'],['Фото прогресса',PH.filter(p=>p.kind!='day').length,'тело, складка, волосы','ic-photo']])+demoLine()+
+ stats([[`Цикл силовых ${c.n}`,`${cw}/${c.target}`,t<c.start?`старт ${fmtD(c.start)}`:`неделя ${curW+1} из 6`,'ic-dumb'],['Последний вес',lastB&&lastB.w?num(lastB.w)+' кг':'–',lastB?fmtD(lastB.d):'нет записей','ic-scale'],['Отжимания',lp?lp.n+' раз':'–',LADDER[cur].toLowerCase(),'ic-chart'],['Фото прогресса',PH.filter(p=>pkAll().some(([k])=>k==p.kind)).length,`${pkAll().length} ${plural(pkAll().length,'категория','категории','категорий')}`,'ic-photo']])+demoLine()+
  `<div class="grid">${workoutCard()}
  <section class="card"><h2>Цикл силовых ${c.n}</h2><p class="hint">6 недель, 2–3 тренировки в неделю. Потом mid-check и новый план.</p>
   ${meter('Тренировки',cw,c.target,`${cw} из ${c.target}`)}<div class="weeks">${weeks}</div>
@@ -626,22 +716,24 @@ function vBody(){const t=today(),c=S.cycle,cw=S.workouts.filter(w=>w.d>=c.start)
   ${cw>=c.target||t>cycEnd?'<button class="btn o" data-a="newcycle" style="margin-top:12px">Закрыть цикл и начать новый</button>':''}
  </section>
  <section class="card"><h2>Фото прогресса</h2><p class="hint">Раз в месяц. Слева первое фото, справа последнее.</p>
-  <div class="pills">${PK.map(([k,n])=>`<button class="pill k sm" data-a="pk" data-v="${k}" aria-pressed="${pk==k}">${n}</button>`).join('')}</div>
+  <div class="pills">${pkAll().map(([k,n])=>`<button class="pill k sm" data-a="pk" data-v="${k}" aria-pressed="${pk==k}">${n}</button>`).join('')}</div>
   ${pl.length>=2?`<div class="cmp"><figure><img class="ph" src="${first.url}" data-full="${first.url}" data-cap="${esc(capOf(first))}" alt="Было"><figcaption>Было: ${esc(capOf(first))}</figcaption></figure><figure><img class="ph" src="${last.url}" data-full="${last.url}" data-cap="${esc(capOf(last))}" alt="Сейчас"><figcaption>Сейчас: ${esc(capOf(last))}</figcaption></figure></div>`:
    pl.length==1?`<div class="cmp"><figure><img class="ph" src="${first.url}" data-full="${first.url}" data-cap="${esc(capOf(first))}" alt="Первое фото"><figcaption>${esc(capOf(first))}</figcaption></figure><div class="emp" style="flex-direction:column;justify-content:center;text-align:center"><svg><use href="#il-photo"/></svg><span>Через месяц добавь второе – появится сравнение</span></div></div>`:
    `<div style="margin:12px 0">${hog('Пока нет фото. Добавь первое – через месяц будет с чем сравнить.')}</div>`}
   ${pl.length?`<details${pl.length<=2?' open':''}><summary>Все фото: дата и подпись (${pl.length})</summary><ul class="list">${pl.slice().reverse().map(p=>phRow(p)).join('')}</ul></details>`:''}
-  <div style="margin-top:10px">${upBtn(pk,'Добавить фото')}</div>
+  <div class="row" style="margin-top:10px">${upBtn(pk,'Добавить фото')}${isC&&!pl.length?'<button class="btn ghost" data-a="pkdel">Удалить категорию</button>':''}</div>
+  <details style="margin-top:10px"><summary>Своя категория фото</summary><p class="hint" style="margin:4px 0 10px">Например: пресс, кожа лица, осанка. Подпиши, что она отслеживает.</p><form data-form="pkadd" class="row"><input type="text" name="n" placeholder="Название" required><button class="btn ghost">Добавить</button></form></details>
  </section>
  <section class="card"><h2>Лесенка отжиманий</h2><p class="hint">Раз в две недели проверяй максимум на своей ступени. Цель – 10–15 полных.</p>
   <div class="ladder">${LADDER.map((s,i)=>`<div class="step${i==cur?' on':i<cur?' past':''}"><span>${i+1}. ${s}</span><span>${i==cur&&lp?lp.n+' раз':''}</span></div>`).reverse().join('')}</div>
-  <form data-form="addp" class="row" style="margin-top:12px"><select name="st">${LADDER.map((s,i)=>`<option value="${i}"${i==cur?' selected':''}>${s}</option>`).join('')}</select><input type="number" name="n" min="0" placeholder="Максимум" required><button class="btn">Записать</button></form>
+  <form data-form="addp" class="row" style="margin-top:12px"><input type="date" name="d" value="${t}" required style="flex:1 1 150px"><select name="st">${LADDER.map((s,i)=>`<option value="${i}"${i==cur?' selected':''}>${s}</option>`).join('')}</select><input type="number" name="n" min="0" placeholder="Максимум" required><button class="btn">Записать</button></form>
   <div class="fig" data-ch="push" style="min-height:180px;margin-top:12px"></div>
+  ${S.pushups.length?`<details><summary>Все записи (${S.pushups.length})</summary><ul class="list">${S.pushups.slice().reverse().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0).map(x=>`<li><span class="grow">${x.n} раз<small>${fmtD(x.d)}, ${LADDER[x.st].toLowerCase()}</small></span><button class="x" data-a="delp" data-v="${x.id}" aria-label="Удалить">×</button></li>`).join('')}</ul></details>`:''}
  </section>
  <section class="card"><h2>Замеры</h2><p class="hint">Вес раз в неделю, обхваты раз в две недели. Вес – один замер из многих, не цель.</p>
   <form data-form="addb"><div class="row"><input type="date" name="d" value="${t}" required><input type="number" name="w" step="0.1" placeholder="Вес, кг"></div><div class="row" style="margin-top:8px"><input type="number" name="wa" step="0.5" placeholder="Талия, см"><input type="number" name="hi" step="0.5" placeholder="Бёдра, см"><input type="number" name="ch" step="0.5" placeholder="Грудь, см"></div><button class="btn" style="margin-top:8px">Записать</button></form>
   ${measCmp()}<div class="fig" data-ch="weight" style="margin-top:12px"></div>
-  <details><summary>Все замеры</summary><ul class="list">${S.body.slice().sort((a,b)=>a.d<b.d?1:-1).map(b=>`<li><span class="grow">${fmtD(b.d)}<small>${b.w?b.w+' кг':''}${b.wa?', талия '+b.wa:''}${b.hi?', бёдра '+b.hi:''}${b.ch?', грудь '+b.ch:''}</small></span><button class="x" data-a="delb" data-v="${b.id}" aria-label="Удалить">×</button></li>`).join('')}</ul></details>
+  <details><summary>Все замеры</summary><ul class="list">${S.body.slice().reverse().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0).map(b=>`<li><span class="grow">${fmtD(b.d)}<small>${b.w?b.w+' кг':''}${b.wa?', талия '+b.wa:''}${b.hi?', бёдра '+b.hi:''}${b.ch?', грудь '+b.ch:''}</small></span><button class="x" data-a="delb" data-v="${b.id}" aria-label="Удалить">×</button></li>`).join('')}</ul></details>
  </section>
  <section class="card"><h2>Ферритин</h2><p class="hint">До курса железа и после. График энергии – в «Прогрессе».</p>
   ${S.ferritin.length?`<ul class="list">${S.ferritin.map(f=>`<li><span class="grow">${fmtD(f.d)}<small>${esc(f.v)} нг/мл</small></span><button class="x" data-a="delf" data-v="${f.id}" aria-label="Удалить">×</button></li>`).join('')}</ul>`:hog('Анализов пока нет')}
@@ -663,21 +755,22 @@ function vMoney(){const t=today(),st=S.settings,tot=total(),goal=st.camera,p=Mat
   ${fc<goal?`<p class="note">При нынешнем темпе к финишу не хватит ${rub(goal-fc)}.</p>`:'<p class="note">При нынешнем темпе камера будет твоей к финишу lock-in.</p>'}</section>
  <section class="card"><h2>Пополнить</h2><form data-form="adds"><div class="row"><input type="number" name="a" min="1" placeholder="Сумма, ₽" required><select name="src">${SRC.map(s=>`<option>${s}</option>`).join('')}</select></div><div class="row" style="margin-top:8px"><input type="date" name="d" value="${t}" required><button class="btn">Добавить</button></div></form>
   <div class="lbl">Как растёт</div><div class="fig" data-ch="savings" style="min-height:190px"></div></section>
- <section class="card"><h2>История</h2>${S.savings.length?`<ul class="list">${S.savings.slice().sort((a,b)=>a.d<b.d?1:-1).map(s=>`<li><span class="grow">${rub(s.a)}<small>${fmtD(s.d)}, ${esc(s.src)}</small></span><button class="x" data-a="dels" data-v="${s.id}" aria-label="Удалить">×</button></li>`).join('')}</ul>`:hog('Пока пусто. Первое пополнение – уже шаг к камере.')}</section></div>`}
+ <section class="card"><h2>История</h2>${S.savings.length?`<ul class="list">${S.savings.slice().reverse().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0).map(s=>`<li><span class="grow">${rub(s.a)}<small>${fmtD(s.d)}, ${esc(s.src)}</small></span><button class="x" data-a="dels" data-v="${s.id}" aria-label="Удалить">×</button></li>`).join('')}</ul>`:hog('Пока пусто. Первое пополнение – уже шаг к камере.')}</section></div>`}
 
 /* ================== прогресс ================== */
 function vProgress(){const t=today(),st=S.settings,off=(P(st.lockStart).getDay()+6)%7,HN=Math.max(1,S.habits.length);let cells='',act=0;
- const cpd=CPS.map(([n])=>add(st.lockStart,n-1)),lv=n=>n?`background:color-mix(in oklab,var(--acc) ${Math.round(18+Math.min(1,n/HN)*82)}%,var(--soft))`:'';
+ const cpd=CPS.map(([n])=>add(st.lockStart,n-1)),lv=n=>n?`background:color-mix(in oklab,var(--acc) ${Math.round(18+Math.min(1,n/180)*82)}%,var(--soft))`:'';
  for(let i=0;i<off;i++)cells+='<i class="e"></i>';
- for(let i=0;i<180;i++){const d=add(st.lockStart,i),n=habN(d),fut=d>t;if(!fut&&(n||dayR(d).closed))act++;
-  cells+=`<i class="${fut?'f':''}${cpd.includes(d)?' cp':''}${d==t?' td':''}" style="${fut?'':lv(n)}" data-tip="${fmtD(d)}, день ${i+1}${fut?'':', привычек '+n}"></i>`}
+ for(let i=0;i<180;i++){const d=add(st.lockStart,i),DR=dayR(d),n=(DR.focus?.study||0)+(DR.focus?.bella||0),fut=d>t;if(!fut&&(n||DR.closed||DR.slog))act++;
+  cells+=`<i class="${fut?'f':''}${cpd.includes(d)?' cp':''}${d==t?' td':''}" style="${fut?'':lv(n)}" data-tip="${fmtD(d)}, день ${i+1}${fut?'':', фокус '+hm(n)}"></i>`}
  let fm=0;for(const k in S.days)if(k>=st.lockStart)fm+=(S.days[k].focus?.study||0)+(S.days[k].focus?.bella||0);
  const next=CPS.map(([n,x])=>({n,x,d:add(st.lockStart,n-1)})).find(c=>c.d>=t),dph=PH.filter(p=>p.kind=='day').slice().reverse();
  return head('Прогресс',`Lock in 180: ${fmtD(st.lockStart)} → ${fmtD(lockEnd())}. Пропуск – это данные, а не приговор.`,'il-books','','progress')+
- stats([['Дней пройдено',Math.max(0,Math.min(180,lockDay(t))),'из 180','ic-flag'],['Дней с отметками',act,'привычки или итог дня','ic-check'],['В фокусе с начала',hm(fm),'учёба и проект','ic-clock'],['Следующая точка',next?fmtD(next.d):'–',next?'день '+next.n:'финиш','ic-cal']])+demoLine()+
- `<div class="grid"><section class="card span2"><h2>180 дней</h2><p class="hint">Чем темнее клетка, тем больше привычек отмечено. Оранжевая рамка – контрольные точки.</p>
+ stats([['Дней пройдено',Math.max(0,Math.min(180,lockDay(t))),'из 180','ic-flag'],['Дней с записями',act,'фокус или итог дня','ic-check'],['В фокусе с начала',hm(fm),'учёба и проект','ic-clock'],['Следующая точка',next?fmtD(next.d):'–',next?'день '+next.n:'финиш','ic-cal']])+demoLine()+
+ `<div class="grid"><section class="card span2"><h2>180 дней</h2><p class="hint">Чем темнее клетка, тем больше времени в фокусе, до 3 часов. Оранжевая рамка – контрольные точки.</p>
   <div class="cal">${cells}</div><div class="leg">меньше ${[0,.34,.67,1].map(n=>`<i style="background:${n?`color-mix(in oklab,var(--acc) ${Math.round(18+n*82)}%,var(--soft))`:'var(--line)'}"></i>`).join('')} больше</div></section>
  <section class="card"><h2>Часы фокуса по неделям</h2><div class="key"><span><i style="background:var(--c1)"></i>Учёба</span><span><i style="background:var(--c2)"></i>Проект с Беллой</span></div><div class="fig" data-ch="focus"></div></section>
+ ${studyJournal()}
  <section class="card"><h2>Энергия за 30 дней</h2><div class="fig" data-ch="energy"></div></section>
  <section class="card"><h2>Вес</h2><div class="fig" data-ch="weight"></div></section>
  <section class="card span2"><h2>Моменты</h2><p class="hint">Фото дня из «Итога дня».</p>
@@ -691,7 +784,7 @@ function vProgress(){const t=today(),st=S.settings,off=(P(st.lockStart).getDay()
 
 /* ================== настройки ================== */
 function vSettings(){const st=S.settings;
- return head('Настройки','Даты, привычки, упражнения, картинки и резервная копия.','il-hog','','settings')+
+ return head('Настройки','Даты, привычки, упражнения, картинки и резервная копия.','il-owl','','settings')+
  `<div class="grid"><section class="card"><h2>Основное</h2><form data-form="settings">
   <div class="lbl">Имя</div><input type="text" name="name" value="${esc(st.name)}">
   <div class="lbl">Строка на главной</div><input type="text" name="mission" value="${esc(st.mission)}">
@@ -701,11 +794,8 @@ function vSettings(){const st=S.settings;
   <div class="lbl">Камера</div><input type="text" name="camName" value="${esc(st.camName||'DJI Osmo Pocket 4 Creator Combo')}">
   <div class="lbl">Цель копилки, ₽</div><input type="number" name="camera" value="${st.camera}">
   <button class="btn" style="margin-top:14px">Сохранить</button></form></section>
- <section class="card"><h2>Привычки на главной</h2><p class="hint">Оставь только то, что не ведёшь в другом приложении.</p>
-  <ul class="list">${S.habits.map(h=>`<li><span class="grow">${esc(h.t)}<small>${h.k=='care'?'уход':'рост'}</small></span><button class="x" data-a="delhab" data-v="${h.id}" aria-label="Удалить">×</button></li>`).join('')||'<li>Пусто</li>'}</ul>
-  <form data-form="addhab" class="row" style="margin-top:10px"><input type="text" name="t" placeholder="Новая привычка" required><select name="k"><option value="grow">рост</option><option value="care">уход</option></select><button class="btn">Добавить</button></form></section>
  <section class="card"><h2>Свои картинки</h2><p class="hint">Талисманы появляются в пустых карточках и в закрытом итоге дня, каждый день разные. Картинку в шапке любой страницы можно поменять кнопкой на кружке.</p>
-  <div class="lbl">Значок lock in</div><div class="row">${PH.some(p=>p.kind=='pic-logo')?'<span class="hint" style="margin:0">Свой значок стоит в меню.</span>':'<span class="hint" style="margin:0">Сейчас синий замочек.</span>'}${upBtn('pic-logo','Поставить свой значок','btn ghost')}</div><div class="lbl">Талисманы</div>${PH.some(p=>p.kind=='mascot')?`<div class="thumbs">${PH.filter(p=>p.kind=='mascot').map(p=>`<div class="th"><img src="${p.url}" data-full="${p.url}" alt="" style="object-fit:contain;background:#fff"><button class="x" data-a="delph" data-v="${p.id}" aria-label="Удалить">×</button></div>`).join('')}</div>`:'<p class="hint">Пока стоит ёжик.</p>'}
+  <div class="lbl">Значок lock in</div><div class="row">${PH.some(p=>p.kind=='pic-logo')?'<span class="hint" style="margin:0">Свой значок стоит в меню.</span>':'<span class="hint" style="margin:0">Сейчас синий замочек.</span>'}${upBtn('pic-logo','Поставить свой значок','btn ghost')}</div><div class="lbl">Талисманы</div>${PH.some(p=>p.kind=='mascot')?`<div class="thumbs">${PH.filter(p=>p.kind=='mascot').map(p=>`<div class="th"><img src="${p.url}" data-full="${p.url}" alt="" style="object-fit:contain;background:#fff"><button class="x" data-a="delph" data-v="${p.id}" aria-label="Удалить">×</button></div>`).join('')}</div>`:'<p class="hint">Пока здесь даман, такса, сова, морской котик и выдра.</p>'}
   <div style="margin-top:8px">${upBtn('mascot','Добавить талисман','btn ghost')}</div>
   ${PH.some(p=>p.kind.startsWith('pic-'))?`<div class="lbl">Картинки в шапках</div><ul class="list">${PH.filter(p=>p.kind.startsWith('pic-')).map(p=>`<li><img src="${p.url}" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><span class="grow">${{'pic-home':'Главная','pic-goals':'Цели','pic-body':'Тело','pic-money':'Копилка','pic-progress':'Прогресс','pic-settings':'Настройки','pic-logo':'Значок lock in'}[p.kind]||p.kind}<small>вернуть рисунок – удалить</small></span><button class="x" data-a="delph" data-v="${p.id}" aria-label="Удалить">×</button></li>`).join('')}</ul>`:''}</section>
  <section class="card"><h2>Упражнения</h2><p class="hint">Список для быстрой записи тренировок.</p>
@@ -739,10 +829,10 @@ function bars(el,cats,ser){const W=el.clientWidth,H=el.clientHeight;if(W<80||H<8
   if(W>=520||i%2==0)g+=`<text x="${cx}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--mute)">${c.l}</text>`});
  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`}
 const CH={
- weight:el=>line(el,S.body.filter(b=>b.w).sort((a,b)=>a.d<b.d?-1:1).map(b=>({x:fmtD(b.d),y:+b.w,tip:`${fmtD(b.d)}, ${num(b.w)} кг`})),'var(--c1)',v=>v.toFixed(1).replace('.',',')),
- push:el=>line(el,S.pushups.slice().sort((a,b)=>a.d<b.d?-1:1).map(p=>({x:fmtD(p.d),y:+p.n,tip:`${fmtD(p.d)}, ${LADDER[p.st]}, ${p.n} раз`})),'var(--c2)',v=>Math.round(v)),
+ weight:el=>line(el,S.body.filter(b=>b.w).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0).map(b=>({x:fmtD(b.d),y:+b.w,tip:`${fmtD(b.d)}, ${num(b.w)} кг`})),'var(--c1)',v=>v.toFixed(1).replace('.',',')),
+ push:el=>line(el,S.pushups.slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0).map(p=>({x:fmtD(p.d),y:+p.n,tip:`${fmtD(p.d)}, ${LADDER[p.st]}, ${p.n} раз`})),'var(--c2)',v=>Math.round(v)),
  energy:el=>{const t=today(),pts=[];for(let i=29;i>=0;i--){const d=add(t,-i),e=dayR(d).energy;if(e)pts.push({x:fmtD(d),y:e,tip:`${fmtD(d)}, энергия ${e}`})}line(el,pts,'var(--c1)',v=>Math.round(v),[1,5])},
- savings:el=>{let c=0;line(el,S.savings.slice().sort((a,b)=>a.d<b.d?-1:1).map(s=>{c+=+s.a;return{x:fmtD(s.d),y:c,tip:`${fmtD(s.d)}, +${rub(s.a)}, всего ${rub(c)}`}}),'var(--c1)',v=>v>=1000?Math.round(v/1000)+'к':Math.round(v))},
+ savings:el=>{let c=0;line(el,S.savings.slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0).map(s=>{c+=+s.a;return{x:fmtD(s.d),y:c,tip:`${fmtD(s.d)}, +${rub(s.a)}, всего ${rub(c)}`}}),'var(--c1)',v=>v>=1000?Math.round(v/1000)+'к':Math.round(v))},
  focus:el=>{const ws=wk(today()),cats=[],a=[],b=[],ds=Object.keys(S.days).sort()[0]||today();for(let i=7;i>=0;i--){const w=add(ws,-7*i);if(add(w,6)<ds)continue;cats.push({l:fmtD(w),tip:`Неделя с ${fmtD(w)}`});a.push(weekSum(w,'study')/60);b.push(weekSum(w,'bella')/60)}
   bars(el,cats,[{n:'Учёба',c:'var(--c1)',v:a},{n:'Проект',c:'var(--c2)',v:b}])}};
 const ro=new ResizeObserver(es=>es.forEach(e=>e.target._draw&&e.target._draw()));
@@ -752,11 +842,12 @@ document.addEventListener('pointermove',e=>{const m=e.target.closest?.('[data-ti
 /* ================== отрисовка и действия ================== */
 const VIEWS={home:vHome,goals:vGoals,body:vBody,money:vMoney,progress:vProgress,settings:vSettings};
 const view=()=>VIEWS[location.hash.slice(1)]?location.hash.slice(1):'home';
+let NAVJ=false;
 function render(){MI=0;const v=view(),sy=scrollY;document.getElementById('view').innerHTML=VIEWS[v]();
  {const lg=PH.filter(p=>p.kind=='pic-logo').pop(),ls=document.getElementById('lslot');if(ls)ls.innerHTML=lg?`<img class="limg" src="${lg.url}" alt="">`:'<svg><use href="#logo"/></svg>'}document.getElementById('ava').textContent=(S.settings.name||'?').trim()[0].toUpperCase();
  const ld=lockDay(today());document.getElementById('who').innerHTML=`${esc(S.settings.name)}<small>${ld>0&&ld<=180?'день '+ld+' из 180':'lock in'}</small>`;if(!document.getElementById('sync')){const sy=document.createElement('span');sy.id='sync';document.querySelector('.me').appendChild(sy)}if(!CLOUD)setSync('','на этом устройстве');
  document.querySelectorAll('[data-n]').forEach(a=>a.dataset.n==v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- document.querySelectorAll('.fig[data-ch]').forEach(el=>{el._draw=()=>CH[el.dataset.ch](el);ro.observe(el);el._draw()});tick();scrollTo(0,sy)}
+ document.querySelectorAll('.fig[data-ch]').forEach(el=>{el._draw=()=>CH[el.dataset.ch](el);ro.observe(el);el._draw()});tick();if(!NAVJ)scrollTo(0,sy)}
 function tick(){const el=document.getElementById('tmr');if(!el)return;const tm=S.timer,ms=tm.acc+(tm.start?Date.now()-tm.start:0),s=Math.floor(ms/1000);
  el.textContent=(s>=3600?Math.floor(s/3600)+':':'')+pad(Math.floor(s/60)%60)+':'+pad(s%60)}
 setInterval(tick,1000);
@@ -765,7 +856,7 @@ const say=m=>{toast.textContent=m;toast.style.opacity=1;clearTimeout(tt);tt=setT
 function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=document.getElementById('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
  const cols=['#2F6FED','#64A2FF','#D2701C','#FFC85C','#111318'],ps=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,r:Math.random()*6+3,c:cols[Math.floor(Math.random()*5)],a:Math.random()*6}));let f=0;
  (function step(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.38;p.a+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++f<110)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)})()}
-const callText=()=>{const t=today(),D=dayR(t),w=(D.wins||[]).filter(Boolean);return `Мой день, ${fmtD(t)}: ${D.word||'…'}.${w.length?' Получилось: '+w.join('; ')+'.':''} Фокус ${hm((D.focus?.study||0)+(D.focus?.bella||0))}.`};
+const callText=()=>{const t=today(),D=dayR(t),w=(D.wins||[]).filter(Boolean);return `Мой день, ${fmtD(t)}: ${D.word||'…'}.${D.grat?' Благодарна: '+D.grat+'.':''}${w.length?' Получилось: '+w.join('; ')+'.':''} Фокус ${hm((D.focus?.study||0)+(D.focus?.bella||0))}.`};
 async function copy(txt,ok){try{await navigator.clipboard.writeText(txt);say(ok)}catch(e){const ta=document.getElementById('impt');if(ta){ta.value=txt;ta.select();say('Текст в поле ниже – скопируй вручную')}else say(txt.slice(0,120))}}
 const del=(arr,id)=>S[arr]=S[arr].filter(x=>x.id!==id);
 const lb=document.getElementById('lb');
@@ -780,7 +871,7 @@ const ACT={
  close:()=>{day(today()).closed=true;confetti()},reopen:()=>{day(today()).closed=false},
  copy:()=>{copy(callText(),'Скопировано – можно вставить в чат');return 1},
  wnew:()=>{S.draft={d:today(),ex:[]}},
- wrep:()=>{const w=S.workouts.filter(w=>w.ex).sort((a,b)=>a.d<b.d?1:-1)[0];S.draft={d:today(),ex:w?JSON.parse(JSON.stringify(w.ex)):[]}},
+ wrep:()=>{const w=S.workouts.filter(w=>w.ex).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0)[0];S.draft={d:today(),ex:w?JSON.parse(JSON.stringify(w.ex)):[]}},
  wadd:v=>{const D=S.draft,i=D.ex.findIndex(e=>e.n==v);if(i>=0)D.ex.splice(i,1);else D.ex.push(newEx(v))},
  wdelex:v=>{S.draft.ex.splice(+v,1)},
  waddset:v=>{const e=S.draft.ex[+v],l=e.sets[e.sets.length-1]||{r:10,kg:0};e.sets.push({...l})},
@@ -791,7 +882,7 @@ const ACT={
  wcancel:()=>{S.draft=null},
  delex:v=>{S.exlist.splice(+v,1)},
  task:v=>{const x=S.tasks.find(x=>x.id==v);if(x)x.done=!x.done},deltask:v=>del('tasks',v),dellater:v=>del('later',v),delhab:v=>del('habits',v),
- delw:v=>del('workouts',v),delb:v=>del('body',v),dels:v=>del('savings',v),delf:v=>del('ferritin',v),
+ delw:v=>del('workouts',v),delp:v=>del('pushups',v),delb:v=>del('body',v),dels:v=>del('savings',v),delf:v=>del('ferritin',v),
  delph:(v,b)=>{if(!b.dataset.armed){b.dataset.armed=1;b.textContent='?';say('Нажми ещё раз, чтобы удалить фото');return 1}
   delPhoto(v);return 1},
  syncnow:()=>{pull().then(()=>say('Готово'));return 1},
@@ -800,6 +891,7 @@ const ACT={
  jgot:v=>{const m=J().ms[+v];if(m){m.got=!m.got;if(m.got){confetti();say('Ура! Награда получена')}}},
  jdel:v=>{J().ms.splice(+v,1)},
  jreset:(v,b)=>{if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Точно начать заново? Нажми ещё раз';return 1}const j=J();j.best=Math.max(j.best||0,jDays());(j.resets=j.resets||[]).push(today());j.start=today();j.ms.forEach(m=>m.got=false);say('Начинаем заново. Вы справитесь')},
+ pkdel:()=>{S.pkinds=(S.pkinds||[]).filter(x=>x.k!=S.ui.pk);S.ui.pk='body'},
  lbclose:()=>{lb.classList.remove('on');return 1},
  newcycle:()=>{S.cycle={n:S.cycle.n+1,start:today(),target:S.cycle.target,gift:''};say('Новый цикл начат')},
  export:()=>{(async()=>{say('Готовлю копию…');let ph=[];try{if(DB){const all=await tx('readonly',s=>s.getAll());ph=await Promise.all(all.map(r=>new Promise(res=>{const fr=new FileReader();fr.onload=()=>res({id:r.id,d:r.d,kind:r.kind,data:fr.result});fr.onerror=()=>res(null);fr.readAsDataURL(r.blob)})));ph=ph.filter(Boolean)}}catch(e){}
@@ -827,18 +919,21 @@ document.addEventListener('input',e=>{if(e.target.dataset?.wn!=null&&S.draft){co
 document.addEventListener('change',e=>{const k=e.target.dataset?.up;if(!k||!e.target.files[0])return;addPhoto(e.target.files[0],k)});
 document.addEventListener('submit',e=>{const fm=e.target,k=fm.dataset.form;if(!k)return;e.preventDefault();const o=Object.fromEntries(new FormData(fm)),t=today();
  if(k=='jadd'){const d=Math.round(+o.d);if(d>0&&!J().ms.some(m=>m.d==d))J().ms.push({d,me:'',him:'',got:false})}
+ if(k=='pkadd'){const n=o.n.trim();if(n){const kk='c_'+uid();(S.pkinds=S.pkinds||[]).push({k:kk,n});S.ui.pk=kk}}
  if(k=='addtask')S.tasks.push({id:uid(),t:o.t.trim(),d:o.d,g:o.g,done:false});
  if(k=='addlater')S.later.push({id:uid(),t:o.t.trim()});
  if(k=='addhab')S.habits.push({id:uid(),t:o.t.trim(),k:o.k});
  if(k=='addex'){const n=o.n.trim();if(n&&!S.exlist.some(x=>x.n==n))S.exlist.push(o.w=='s'?{n,w:0,u:'сек'}:{n,w:+o.w});if(n&&S.draft&&!S.draft.ex.some(x=>x.n==n))S.draft.ex.push(newEx(n))}
- if(k=='addp')S.pushups.push({id:uid(),d:t,st:+o.st,n:+o.n});
+ if(k=='addp'){S.pushups.push({id:uid(),d:o.d||t,st:+o.st,n:+o.n});say('Записала: '+o.n+' раз')}
  if(k=='addb'){if(!o.w&&!o.wa&&!o.hi&&!o.ch)return say('Заполни хотя бы одно поле');S.body.push({id:uid(),d:o.d||t,w:o.w?+o.w:null,wa:o.wa?+o.wa:null,hi:o.hi?+o.hi:null,ch:o.ch?+o.ch:null})}
  if(k=='adds')S.savings.push({id:uid(),d:o.d||t,src:o.src,a:+o.a});
  if(k=='addf')S.ferritin.push({id:uid(),d:o.d||t,v:+o.v});
  if(k=='refl'){S.refl[fm.dataset.v]=o;say('Рефлексия сохранена')}
  if(k=='settings'){const st=S.settings;st.name=o.name.trim()||st.name;st.mission=o.mission.trim();st.lockStart=o.lockStart||st.lockStart;st.sessStart=o.sessStart;st.sessEnd=o.sessEnd;['studyGoal','bellaGoal','bellaSess','camera'].forEach(n=>st[n]=+o[n]||st[n]);st.camName=(o.camName||'').trim()||st.camName;say('Сохранено')}
  save();render()});
-addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+const toTop=()=>{scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0};
+addEventListener('hashchange',()=>{NAVJ=true;render();NAVJ=false;toTop();requestAnimationFrame(toTop);setTimeout(toTop,80)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-n],a[href^="#"]');if(!a)return;const h=a.getAttribute('href');if(h==location.hash||(!location.hash&&h=='#home')){e.preventDefault();scrollTo({top:0,behavior:'smooth'})}});
 render();boot();
 }
 </script>
