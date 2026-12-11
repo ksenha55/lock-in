@@ -394,6 +394,15 @@ details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;alig
 .up{position:relative;overflow:hidden}.up input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .ex{border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:10px}
 .ex .eh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:500}
+.wkr{border-radius:18px;background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.05));border:var(--glass);margin-top:10px}
+.wkr summary{display:flex;align-items:center;gap:14px;padding:10px 14px;list-style:none;cursor:pointer;min-height:56px}.wkr summary::-webkit-details-marker{display:none}
+.wkn{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;font-weight:600;font-size:15px}
+.wkt{flex:1;display:grid;line-height:1.3}.wkt b{font-weight:500}.wkt small{color:var(--mute);font-size:13px}
+.chev{flex:none;width:10px;height:10px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 6px 0 0;transition:transform .2s}
+.wkr[open] .chev{transform:rotate(-135deg);margin-top:4px}
+.wkb{padding:0 16px 14px 66px}
+.wmore>summary{margin-top:12px;color:var(--acc);font-weight:500}
+@media(max-width:600px){.wkb{padding-left:16px}}
 .hx{display:block;margin-top:4px;color:var(--ink);font-size:14px}.hx b{font-weight:500}.hx em{display:block;font-style:normal;color:var(--mute);font-size:13px}
 .ex .last{font-size:13px;color:var(--mute);font-weight:400;margin:2px 0 8px}
 .set{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-top:1px dashed var(--line)}
@@ -685,10 +694,14 @@ const exExtra=e=>[...(e.tags||[]).map(t=>t.toLowerCase()),e.note?esc(e.note):'']
 const lastOf=n=>{const w=S.workouts.filter(w=>w.ex&&w.ex.some(e=>e.n==n)).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0)[0];return w?{d:w.d,e:w.ex.find(e=>e.n==n)}:null};
 const stepper=(i,j,f,v,unit)=>`<div class="stp"><button type="button" data-a="wst" data-v="${i}.${j}.${f}.-1" aria-label="Меньше">−</button><input type="number" inputmode="decimal" step="${f=='kg'?'0.5':'1'}" value="${v}" data-ws="${i}.${j}.${f}" aria-label="${unit}"><span>${unit}</span><button type="button" data-a="wst" data-v="${i}.${j}.${f}.1" aria-label="Больше">+</button></div>`;
 function workoutCard(){const t=today(),Dr=S.draft;
- const hist=S.workouts.slice().reverse().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0).slice(0,6).map(w=>`<li><span class="grow">${fmtD(w.d)}<small>${w.ex?w.ex.map(e=>`<span class="hx"><b>${esc(e.n)}</b> ${setsTxt(e)}${exExtra(e)?`<em>${exExtra(e)}</em>`:''}</span>`).join(''):esc(w.x)}${w.note?`<span class="hx"><em>${esc(w.note)}</em></span>`:''}</small></span><button class="x" data-a="delw" data-v="${w.id}" aria-label="Удалить">×</button></li>`).join('');
+ const asc=S.workouts.slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0),num=new Map(asc.map((w,k)=>[w.id,k+1])),desc=asc.slice().reverse();
+ const wrow=w=>{const n=num.get(w.id),c=w.ex?w.ex.length:0,dt=P(w.d);return `<details class="wkr"><summary><span class="wkn">${n}</span><span class="wkt"><b>Тренировка ${n}</b><small>${dt.getDate()} ${MON[dt.getMonth()]}, ${WD[dt.getDay()]}${c?', '+c+' '+plural(c,'упражнение','упражнения','упражнений'):''}</small></span><span class="chev" aria-hidden="true"></span></summary>
+  <div class="wkb">${w.ex?w.ex.map(e=>`<span class="hx"><b>${esc(e.n)}</b> ${setsTxt(e)}${exExtra(e)?`<em>${exExtra(e)}</em>`:''}</span>`).join(''):esc(w.x)}${w.note?`<span class="hx"><em>${esc(w.note)}</em></span>`:''}
+  <button class="btn ghost" data-a="delw" data-v="${w.id}" style="margin-top:12px;min-height:38px;font-size:14px">Удалить тренировку</button></div></details>`};
+ const hist=desc.length?desc.slice(0,5).map(wrow).join('')+(desc.length>5?`<details class="wmore"><summary>Ещё ${desc.length-5} ${plural(desc.length-5,'тренировка','тренировки','тренировок')}</summary>${desc.slice(5).map(wrow).join('')}</details>`:''):'';
  if(!Dr)return `<section class="card span2"><div class="ch"><div><h2>Тренировка</h2><p class="hint">Выбираешь дату и упражнения, потом плюс-минус: подходы, повторы, вес. Прошлые цифры подставятся сами.</p></div></div>
   <div class="row"><button class="btn" data-a="wnew">Начать запись тренировки</button>${S.workouts.some(w=>w.ex)?'<button class="btn ghost" data-a="wrep">Повторить прошлую</button>':''}</div>
-  ${hist?`<div class="lbl">Последние тренировки</div><ul class="list">${hist}</ul>`:`<div style="margin-top:12px">${hog(today()<S.cycle.start?'Тренировок пока нет. Цикл начнётся '+fmtD(S.cycle.start)+'.':'Тренировок пока нет. Цикл идёт с '+fmtD(S.cycle.start)+' – занеси уже сделанные, дату можно выбрать.')}</div>`}</section>`;
+  ${hist?`<div class="lbl">Тренировки, новые сверху</div>${hist}`:`<div style="margin-top:12px">${hog(today()<S.cycle.start?'Тренировок пока нет. Цикл начнётся '+fmtD(S.cycle.start)+'.':'Тренировок пока нет. Цикл идёт с '+fmtD(S.cycle.start)+' – занеси уже сделанные, дату можно выбрать.')}</div>`}</section>`;
  const inDr=new Set(Dr.ex.map(e=>e.n));
  return `<section class="card span2"><div class="ch"><h2>Новая тренировка</h2></div><div class="lbl" style="margin-top:6px">Дата тренировки</div><input type="date" data-f="wdate" value="${Dr.d}" style="max-width:220px">
   <div class="lbl">Добавь упражнения</div><div class="pills">${S.exlist.map(e=>`<button class="pill sm" data-a="wadd" data-v="${esc(e.n)}" aria-pressed="${inDr.has(e.n)}">${esc(e.n)}</button>`).join('')}</div>
@@ -882,7 +895,7 @@ const ACT={
  wcancel:()=>{S.draft=null},
  delex:v=>{S.exlist.splice(+v,1)},
  task:v=>{const x=S.tasks.find(x=>x.id==v);if(x)x.done=!x.done},deltask:v=>del('tasks',v),dellater:v=>del('later',v),delhab:v=>del('habits',v),
- delw:v=>del('workouts',v),delp:v=>del('pushups',v),delb:v=>del('body',v),dels:v=>del('savings',v),delf:v=>del('ferritin',v),
+ delw:(v,b)=>{if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Точно удалить? Нажми ещё раз';return 1}del('workouts',v)},delp:v=>del('pushups',v),delb:v=>del('body',v),dels:v=>del('savings',v),delf:v=>del('ferritin',v),
  delph:(v,b)=>{if(!b.dataset.armed){b.dataset.armed=1;b.textContent='?';say('Нажми ещё раз, чтобы удалить фото');return 1}
   delPhoto(v);return 1},
  syncnow:()=>{pull().then(()=>say('Готово'));return 1},
